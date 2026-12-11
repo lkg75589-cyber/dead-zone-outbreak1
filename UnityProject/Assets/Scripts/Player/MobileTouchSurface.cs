@@ -67,6 +67,8 @@ public sealed class MobileTouchSurface : MonoBehaviour, IPointerDownHandler, IDr
     {
         if (mode == SurfaceMode.MoveJoystick)
             MobileInputState.Move = Vector2.zero;
+        else
+            MobileInputState.ClearLook();
         activePointerId = int.MinValue;
     }
 }
