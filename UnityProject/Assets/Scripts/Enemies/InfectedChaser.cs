@@ -56,8 +56,11 @@ public sealed class InfectedChaser : MonoBehaviour
             Quaternion desiredRotation = Quaternion.LookRotation(offset.normalized);
             transform.rotation = Quaternion.RotateTowards(
                 transform.rotation, desiredRotation, fallbackTurnSpeed * Time.deltaTime);
+
+            Vector3 destination = new Vector3(
+                target.position.x, transform.position.y, target.position.z);
             transform.position = Vector3.MoveTowards(
-                transform.position, target.position, fallbackSpeed * Time.deltaTime);
+                transform.position, destination, fallbackSpeed * Time.deltaTime);
         }
 
         if (detected && distance <= contactRange && Time.time >= nextContactTime)
