@@ -14,7 +14,7 @@ Create a Canvas and EventSystem. Under the Canvas create:
 - MainMenuPanel with Start, Settings, and Exit buttons.
 - SettingsPanel with a master-volume Slider, look-sensitivity Slider, quality Dropdown, and Back button.
 
-Add GameFlowManager to a scene object and assign MainMenuPanel and SettingsPanel. Leave PausePanel, GameOverPanel, and HudRoot unassigned in this scene.
+Add GameFlowManager to a scene object and assign MainMenuPanel and SettingsPanel. Leave PausePanel, GameOverPanel, VictoryPanel, and HudRoot unassigned in this scene.
 
 Button OnClick connections:
 - Start -> GameFlowManager.StartGame
@@ -27,12 +27,13 @@ Add SettingsController to a scene object. Assign the three controls. Set the vol
 ## Outbreak scene
 
 Create a Canvas and EventSystem. Add:
-- HudRoot with a Pause button.
+- HudRoot with a Pause button, objective Text, and inventory Text.
 - PausePanel with Resume, Settings, Restart, and Main Menu buttons.
 - SettingsPanel with the same three settings controls and a Back button.
 - GameOverPanel with Restart and Main Menu buttons.
+- VictoryPanel with a completion message and Main Menu button.
 
-Assign these panels to GameFlowManager. Connect buttons:
+Assign all panels to GameFlowManager. Connect buttons:
 - Pause -> PauseGame
 - Resume -> ResumeGame
 - Settings -> ShowSettings
@@ -40,12 +41,16 @@ Assign these panels to GameFlowManager. Connect buttons:
 - Restart -> RestartLevel
 - Main Menu -> ReturnToMainMenu
 
-## Current implementation limits
+## Settings
 
-- Settings persist locally using PlayerPrefs.
-- Audio slider controls AudioListener.volume.
-- Quality dropdown uses Unity's configured quality levels.
-- Sensitivity is stored and exposed by SettingsController.LookSensitivity; runtime wiring into PlayerMotor remains a follow-up task.
-- GameOverPanel is exposed through ShowGameOver, but health depletion is not automatically connected yet.
-- These scripts require actual Canvas objects and Inspector references. Uploading scripts does not create the visual scene automatically.
-- Test pause/resume, scene loading, and settings persistence in the Unity Editor before Android packaging.
+Settings persist in PlayerPrefs. Audio controls AudioListener.volume, quality uses configured Unity quality levels, and look sensitivity is applied to the active PlayerMotor and read by PlayerMotor when the gameplay scene loads.
+
+## Game flow
+
+- PlayerHealth automatically requests the GameOver state when health reaches zero.
+- MissionController requests the Victory state after the player has collected enough supplies and entered extraction.
+- GameFlowManager restores Time.timeScale when leaving a scene or destroying the manager.
+
+## Important limitations
+
+The scripts need actual Canvas objects, scene references, and Inspector wiring. The source repository does not yet contain generated Unity scenes, prefabs, or a verified Android build. Test scene transitions and gameplay in the Unity Editor before packaging an APK.
