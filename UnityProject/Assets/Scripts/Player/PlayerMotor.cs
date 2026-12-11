@@ -5,7 +5,8 @@ public sealed class PlayerMotor : MonoBehaviour
 {
     [SerializeField] private Transform cameraPivot;
     [SerializeField] private float moveSpeed = 4.2f;
-    [SerializeField] private float lookSensitivity = 2.0f;
+    [SerializeField] private float mouseLookSensitivity = 2.0f;
+    [SerializeField] private float touchLookSensitivity = 1.0f;
     [SerializeField] private float gravity = -20f;
     [SerializeField] private float maxLookAngle = 80f;
 
@@ -26,12 +27,17 @@ public sealed class PlayerMotor : MonoBehaviour
         Look();
     }
 
+    private void LateUpdate()
+    {
+        MobileInputState.ResetFrameLook();
+    }
+
     private void Move()
     {
-        float x = Input.GetAxisRaw("Horizontal");
-        float z = Input.GetAxisRaw("Vertical");
-        Vector3 input = Vector3.ClampMagnitude(new Vector3(x, 0f, z), 1f);
-        Vector3 direction = transform.right * input.x + transform.forward * input.z;
+        Vector2 keyboard = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        Vector2 input = MobileInputState.Move.sqrMagnitude > 0.001f ? MobileInputState.Move : keyboard;
+        input = Vector2.ClampMagnitude(input, 1f);
+        Vector3 direction = transform.right * input.x + transform.forward * input.y;
 
         if (controller.isGrounded && verticalVelocity < 0f)
             verticalVelocity = -2f;
@@ -47,11 +53,10 @@ public sealed class PlayerMotor : MonoBehaviour
         if (cameraPivot == null)
             return;
 
-        float mouseX = Input.GetAxis("Mouse X") * lookSensitivity;
-        float mouseY = Input.GetAxis("Mouse Y") * lookSensitivity;
-
-        transform.Rotate(Vector3.up * mouseX);
-        pitch = Mathf.Clamp(pitch - mouseY, -maxLookAngle, maxLookAngle);
+        Vector2 mouseLook = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * mouseLookSensitivity;
+        Vector2 look = mouseLook + MobileInputState.Look * touchLookSensitivity;
+        transform.Rotate(Vector3.up * look.x);
+        pitch = Mathf.Clamp(pitch - look.y, -maxLookAngle, maxLookAngle);
         cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 }
