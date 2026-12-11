@@ -199,9 +199,10 @@ func _build_terrain() -> void:
 
 func _on_terrain_ready() -> void:
 	var h := terrain.terrain_height_at(Vector3.ZERO)
-	player.global_position = Vector3(0.0, h + 1.1, 0.0)
+	player.global_position = Vector3(0.0, h + 0.10, 0.0)
 	_spawn_island()
 	game_ready = true
+	hud_root.visible = true
 	menu_panel.visible = true
 	_update_hud()
 	_show_message("ISLAND SECURED — FIND FOOD AND WATER")
@@ -209,6 +210,7 @@ func _on_terrain_ready() -> void:
 func _spawn_island() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7242026
+	_spawn_beach()
 	_spawn_pond(Vector2(17.0, -8.0))
 	for i in range(17):
 		var angle := rng.randf_range(0.0, TAU)
@@ -236,6 +238,39 @@ func _spawn_island() -> void:
 		var kind := ["wood", "stone", "berry", "coconut", "fiber"][rng.randi_range(0, 4)]
 		_spawn_pickup(kind, x, z, rng)
 	_spawn_rabbit(Vector3(5.0, 0.0, -7.0))
+
+
+func _spawn_beach() -> void:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var inner_radius := 70.0
+	var outer_radius := 84.0
+	var segments := 112
+	var sand := Color(0.78, 0.69, 0.48)
+	for i in range(segments):
+		var a0 := TAU * float(i) / float(segments)
+		var a1 := TAU * float(i + 1) / float(segments)
+		var p00 := Vector3(cos(a0) * inner_radius, 0.0, sin(a0) * inner_radius)
+		var p10 := Vector3(cos(a0) * outer_radius, 0.0, sin(a0) * outer_radius)
+		var p11 := Vector3(cos(a1) * outer_radius, 0.0, sin(a1) * outer_radius)
+		var p01 := Vector3(cos(a1) * inner_radius, 0.0, sin(a1) * inner_radius)
+		p00.y = terrain.terrain_height_at(p00) + 0.035
+		p10.y = terrain.terrain_height_at(p10) + 0.035
+		p11.y = terrain.terrain_height_at(p11) + 0.035
+		p01.y = terrain.terrain_height_at(p01) + 0.035
+		for point in [p00, p11, p10, p00, p01, p11]:
+			surface.set_color(sand)
+			surface.add_vertex(point)
+	surface.generate_normals()
+	var beach_mesh := MeshInstance3D.new()
+	beach_mesh.mesh = surface.commit()
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color.WHITE
+	material.vertex_color_use_as_albedo = true
+	material.roughness = 0.98
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	beach_mesh.material_override = material
+	add_child(beach_mesh)
 
 func _spawn_pond(point: Vector2) -> void:
 	var ground := terrain.terrain_height_at(Vector3(point.x, 0.0, point.y))
@@ -728,7 +763,7 @@ func _input(event: InputEvent) -> void:
 				move_touch_id = event.index
 				joy_origin = event.position
 				_update_joystick(event.position)
-			elif event.position.x > screen.x * 0.43 and event.position.y > screen.y * 0.16 and event.position.y < screen.y * 0.79 and look_touch_id == -1:
+			elif event.position.x > screen.x * 0.43 and event.position.y > screen.y * 0.16 and event.position.y < screen.y * 0.68 and look_touch_id == -1:
 				look_touch_id = event.index
 		else:
 			if event.index == move_touch_id:
@@ -792,7 +827,7 @@ func _physics_process(delta: float) -> void:
 	if hunger <= 0.0 or thirst <= 0.0:
 		health = maxf(0.0, health - delta * 0.8)
 	if player.global_position.y < -14.0:
-		player.global_position = Vector3(0.0, terrain.terrain_height_at(Vector3.ZERO) + 2.0, 0.0)
+		player.global_position = Vector3(0.0, terrain.terrain_height_at(Vector3.ZERO) + 0.10, 0.0)
 		player.velocity = Vector3.ZERO
 		health = maxf(1.0, health - 12.0)
 
