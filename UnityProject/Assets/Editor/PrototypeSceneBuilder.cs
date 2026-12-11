@@ -54,19 +54,23 @@ public static class PrototypeSceneBuilder
 
     private static GameObject BuildInfectedPrefab()
     {
-        GameObject infected = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-        infected.name = "Infected";
-        infected.transform.position = Vector3.zero;
-        infected.transform.localScale = new Vector3(0.9f, 1f, 0.9f);
+        GameObject infected = new GameObject("Infected");
+        GameObject body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+        body.name = "Body";
+        body.transform.SetParent(infected.transform, false);
+        body.transform.localPosition = new Vector3(0f, 1f, 0f);
+        body.transform.localScale = new Vector3(0.9f, 1f, 0.9f);
 
-        Renderer renderer = infected.GetComponent<Renderer>();
-        renderer.sharedMaterial = new Material(Shader.Find("Standard"));
+        Renderer renderer = body.GetComponent<Renderer>();
         renderer.material.color = new Color(0.28f, 0.38f, 0.30f);
 
         NavMeshAgent agent = infected.AddComponent<NavMeshAgent>();
         agent.speed = 2.2f;
         agent.angularSpeed = 240f;
         agent.acceleration = 8f;
+        agent.radius = 0.45f;
+        agent.height = 2f;
+        agent.baseOffset = 0f;
         agent.stoppingDistance = 1.2f;
         infected.AddComponent<InfectedChaser>();
 
@@ -231,10 +235,10 @@ public static class PrototypeSceneBuilder
 
         Transform[] spawnPoints =
         {
-            CreateSpawnPoint("Spawn_A", new Vector3(-16f, 1f, -14f)),
-            CreateSpawnPoint("Spawn_B", new Vector3(16f, 1f, -12f)),
-            CreateSpawnPoint("Spawn_C", new Vector3(-17f, 1f, 14f)),
-            CreateSpawnPoint("Spawn_D", new Vector3(16f, 1f, 14f))
+            CreateSpawnPoint("Spawn_A", new Vector3(-16f, 0f, -14f)),
+            CreateSpawnPoint("Spawn_B", new Vector3(16f, 0f, -12f)),
+            CreateSpawnPoint("Spawn_C", new Vector3(-17f, 0f, 14f)),
+            CreateSpawnPoint("Spawn_D", new Vector3(16f, 0f, 14f))
         };
         GameObject waveObject = new GameObject("InfectedWaveDirector");
         InfectedWaveDirector director = waveObject.AddComponent<InfectedWaveDirector>();
