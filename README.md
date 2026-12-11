@@ -4,7 +4,7 @@ An Android-first, first-person 3D survival game prototype.
 
 ## Runtime direction
 
-- Unity + C#: primary game runtime.
+- Unity 6.7 LTS + C#: primary game runtime.
 - Python: deterministic supply-placement generation and repository validation.
 - C/C++: optional native modules only when profiling proves a real performance benefit.
 - HTML/CSS/JavaScript: optional companion tools, not required by the Android game.
@@ -24,7 +24,7 @@ The project deliberately does not force every language into the same game proces
 - Python generator that writes JSON supply placements.
 - C# StreamingAssets loader that reads the generated supply manifest.
 - Unity Editor tool that generates the MainMenu and Outbreak prototype scenes, UI panels, test arena, player, infected prefab, supply loader, and spawn points.
-- GitHub Actions source checks for the Python tools and manifest.
+- GitHub Actions source checks for Python content tools and repository structure.
 
 ## First playable slice
 
@@ -32,6 +32,6 @@ Explore a compact abandoned district, gather at least three scrap units and one 
 
 ## Build and verification status
 
-The repository contains source code, content data, setup guides, and an Editor scene-generation tool. The Editor tool has not yet been run in Unity in this environment, and the generated scenes have not been compiled or played. The static GitHub Actions checks validate repository files and Python content tooling only; they do not compile C# or build an APK.
+The Unity project root is `UnityProject/`, pinned to Editor `6000.6.12f1`. The source and Editor scene-generation tool are committed. The Editor tool has not yet been executed in Unity in this development session, and the generated scenes have not been compiled or played.
 
-No APK is described as ready until a real Unity Android build completes and is tested on a device.
+GitHub Actions checks validate repository contents and Python content tooling only; they do not compile C# or build an APK. No APK is described as ready until a real Unity Android build completes and is tested on a device.
