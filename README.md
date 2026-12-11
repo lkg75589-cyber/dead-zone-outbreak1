@@ -21,7 +21,7 @@ The project deliberately does not force every language into the same game proces
 - Basic infected pursuit and timed spawning.
 - Health pickups and inventory for scrap, food, and medicine.
 - A supply-collection objective and extraction trigger.
-- Main menu, pause, settings, restart, game-over, and victory state controllers.
+- Main menu with Continue/New Run choices, pause, settings, restart, game-over, and victory state controllers.
 - Python generator that writes JSON supply placements.
 - C# StreamingAssets loader that reads the generated supply manifest.
 - Unity Editor tool that generates the MainMenu and Outbreak prototype scenes, UI panels, test arena, player, infected prefab, supply loader, and spawn points.
