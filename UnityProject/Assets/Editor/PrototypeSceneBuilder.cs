@@ -119,7 +119,6 @@ public static class PrototypeSceneBuilder
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         scene.name = "Outbreak";
 
-        CreateCamera(new Vector3(0f, 1.65f, 0f), Quaternion.identity);
         CreateLight();
         CreateSolid("Ground", new Vector3(0f, -0.5f, 0f), new Vector3(42f, 1f, 42f), new Color(0.23f, 0.25f, 0.22f));
 
@@ -226,10 +225,10 @@ public static class PrototypeSceneBuilder
 
         Transform[] spawnPoints =
         {
-            CreateSpawnPoint("Spawn_A", new Vector3(-16f, 0f, -14f)),
-            CreateSpawnPoint("Spawn_B", new Vector3(16f, 0f, -12f)),
-            CreateSpawnPoint("Spawn_C", new Vector3(-17f, 0f, 14f)),
-            CreateSpawnPoint("Spawn_D", new Vector3(16f, 0f, 14f))
+            CreateSpawnPoint("Spawn_A", new Vector3(-16f, 1f, -14f)),
+            CreateSpawnPoint("Spawn_B", new Vector3(16f, 1f, -12f)),
+            CreateSpawnPoint("Spawn_C", new Vector3(-17f, 1f, 14f)),
+            CreateSpawnPoint("Spawn_D", new Vector3(16f, 1f, 14f))
         };
         GameObject waveObject = new GameObject("InfectedWaveDirector");
         InfectedWaveDirector director = waveObject.AddComponent<InfectedWaveDirector>();
