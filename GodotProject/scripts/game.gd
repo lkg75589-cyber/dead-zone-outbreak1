@@ -235,7 +235,7 @@ func _spawn_island() -> void:
 		var radius := rng.randf_range(11.0, 82.0)
 		var x := cos(angle) * radius
 		var z := sin(angle) * radius
-		var kind := ["wood", "stone", "berry", "coconut", "fiber"][rng.randi_range(0, 4)]
+		var kind: String = ["wood", "stone", "berry", "coconut", "fiber"][rng.randi_range(0, 4)]
 		_spawn_pickup(kind, x, z, rng)
 	_spawn_rabbit(Vector3(5.0, 0.0, -7.0))
 
@@ -679,7 +679,7 @@ func _panel_style(bg: Color, border: Color, radius: int) -> StyleBoxFlat:
 func _layout_hud() -> void:
 	if hud_root == null:
 		return
-	var size := get_viewport_rect().size
+	var size: Vector2 = get_viewport().get_visible_rect().size
 	var pause_button := hud_root.get_node_or_null("PauseButton") as Button
 	var side := hud_root.get_node_or_null("SideActions") as VBoxContainer
 	var inv := hud_root.get_node_or_null("InventoryBar") as PanelContainer
@@ -757,7 +757,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and OS.has_feature("pc") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_apply_look(event.relative * 0.0025)
 	elif event is InputEventScreenTouch:
-		var screen := get_viewport_rect().size
+		var screen: Vector2 = get_viewport().get_visible_rect().size
 		if event.pressed:
 			if event.position.x < screen.x * 0.40 and event.position.y > screen.y * 0.55 and move_touch_id == -1:
 				move_touch_id = event.index
