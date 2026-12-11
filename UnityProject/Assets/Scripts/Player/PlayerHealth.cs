@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -11,10 +12,12 @@ public sealed class PlayerHealth : MonoBehaviour
     public int MaxHealth => maxHealth;
     public bool IsDefeated => CurrentHealth <= 0;
 
+    public event Action<int, int> HealthChanged;
+
     private void Awake()
     {
         CurrentHealth = maxHealth;
-        onHealthChanged?.Invoke(CurrentHealth, maxHealth);
+        NotifyHealthChanged();
     }
 
     public void ApplyDamage(int amount)
@@ -23,7 +26,7 @@ public sealed class PlayerHealth : MonoBehaviour
             return;
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
-        onHealthChanged?.Invoke(CurrentHealth, maxHealth);
+        NotifyHealthChanged();
 
         if (IsDefeated)
         {
@@ -40,6 +43,12 @@ public sealed class PlayerHealth : MonoBehaviour
             return;
 
         CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + amount);
+        NotifyHealthChanged();
+    }
+
+    private void NotifyHealthChanged()
+    {
+        HealthChanged?.Invoke(CurrentHealth, maxHealth);
         onHealthChanged?.Invoke(CurrentHealth, maxHealth);
     }
 }
