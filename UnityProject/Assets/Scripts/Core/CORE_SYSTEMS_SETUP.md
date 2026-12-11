@@ -17,7 +17,8 @@ Create a Canvas and EventSystem. Under the Canvas create:
 Add GameFlowManager to a scene object and assign MainMenuPanel and SettingsPanel. Leave PausePanel, GameOverPanel, VictoryPanel, and HudRoot unassigned in this scene.
 
 Button OnClick connections:
-- Start -> GameFlowManager.StartGame
+- Continue -> GameFlowManager.StartGame
+- New Run -> GameFlowManager.StartNewGame
 - Settings -> GameFlowManager.ShowSettings
 - Exit -> GameFlowManager.QuitGame
 - Back -> GameFlowManager.BackFromSettings
