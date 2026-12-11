@@ -8,6 +8,7 @@ using UnityEngine;
 
 public static class DeadZoneBuildCommand
 {
+    [MenuItem("DEAD ZONE/Build Android APK")]
     public static void BuildAndroid()
     {
         Debug.Log("DEAD ZONE: generating prototype scenes for the Android build.");
