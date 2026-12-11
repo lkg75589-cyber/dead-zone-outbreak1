@@ -198,7 +198,7 @@ func _build_terrain() -> void:
 	add_child(terrain)
 
 func _on_terrain_ready() -> void:
-	var h := terrain.terrain_height_at(Vector3.ZERO)
+	var h: float = terrain.terrain_height_at(Vector3.ZERO)
 	player.global_position = Vector3(0.0, h + 0.10, 0.0)
 	_spawn_island()
 	game_ready = true
@@ -273,7 +273,7 @@ func _spawn_beach() -> void:
 	add_child(beach_mesh)
 
 func _spawn_pond(point: Vector2) -> void:
-	var ground := terrain.terrain_height_at(Vector3(point.x, 0.0, point.y))
+	var ground: float = terrain.terrain_height_at(Vector3(point.x, 0.0, point.y))
 	pond_position = Vector3(point.x, ground + 0.06, point.y)
 	var pond := MeshInstance3D.new()
 	var mesh := CylinderMesh.new()
@@ -288,7 +288,7 @@ func _spawn_pond(point: Vector2) -> void:
 	add_child(pond)
 
 func _spawn_palm(x: float, z: float, size: float, bend: float) -> void:
-	var y := terrain.terrain_height_at(Vector3(x, 0.0, z))
+	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
 	var tree := Node3D.new()
 	tree.position = Vector3(x, y, z)
 	tree.scale = Vector3.ONE * size
@@ -335,7 +335,7 @@ func _spawn_palm(x: float, z: float, size: float, bend: float) -> void:
 		tree.add_child(coconut)
 
 func _spawn_rock(x: float, z: float, size: float, rng: RandomNumberGenerator) -> void:
-	var y := terrain.terrain_height_at(Vector3(x, 0.0, z))
+	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
 	var rock := StaticBody3D.new()
 	rock.position = Vector3(x, y + 0.52 * size, z)
 	rock.scale = Vector3(size * rng.randf_range(1.0, 1.7), size * rng.randf_range(0.68, 1.1), size * rng.randf_range(0.9, 1.5))
@@ -359,7 +359,7 @@ func _spawn_rock(x: float, z: float, size: float, rng: RandomNumberGenerator) ->
 	rock.add_child(collision)
 
 func _spawn_shrub(x: float, z: float, rng: RandomNumberGenerator) -> void:
-	var y := terrain.terrain_height_at(Vector3(x, 0.0, z))
+	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
 	var shrub := Node3D.new()
 	shrub.position = Vector3(x, y, z)
 	add_child(shrub)
@@ -377,7 +377,7 @@ func _spawn_shrub(x: float, z: float, rng: RandomNumberGenerator) -> void:
 		shrub.add_child(leaf)
 
 func _spawn_pickup(kind: String, x: float, z: float, rng: RandomNumberGenerator) -> void:
-	var y := terrain.terrain_height_at(Vector3(x, 0.0, z))
+	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
 	var root := Node3D.new()
 	root.position = Vector3(x, y + 0.52, z)
 	add_child(root)
