@@ -1,0 +1,48 @@
+config_version=5
+
+[application]
+config/name="DEAD ZONE: ISLAND SURVIVAL"
+config/description="A first-person mobile island survival game."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.6", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/handheld/orientation=1
+
+[physics]
+3d/default_gravity=22.0
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.22, 0.62, 0.84, 1)
+textures/default_filters/use_nearest_mipmap_filter=false
+textures/default_filters/anisotropic_filtering_level=2
+
+[shader_globals]
+world_haze={
+"type": "color",
+"value": Color(0.55, 0.78, 0.82, 1)
+}
+haze_range={
+"type": "vec4",
+"value": Vector4(120.0, 390.0, 0.88, 0.0)
+}
+sun_dir={
+"type": "vec4",
+"value": Vector4(0.80, 0.42, 0.31, 0.0)
+}
+ground_amb={
+"type": "vec4",
+"value": Vector4(0.24, 0.22, 0.19, 0.0)
+}
+ground_sun={
+"type": "vec4",
+"value": Vector4(1.0, 0.93, 0.80, 0.0)
+}
