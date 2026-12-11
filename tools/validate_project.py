@@ -15,6 +15,7 @@ REQUIRED_FILES = [
     "UnityProject/Assets/Editor/PrototypeSceneBuilder.cs",
     "UnityProject/Assets/Scripts/Player/PlayerMotor.cs",
     "UnityProject/Assets/Scripts/Player/PlayerHealth.cs",
+    "UnityProject/Assets/Scripts/UI/HealthReadout.cs",
     "UnityProject/Assets/Scripts/Player/MobileTouchSurface.cs",
     "UnityProject/Assets/Scripts/Enemies/InfectedChaser.cs",
     "UnityProject/Assets/Scripts/Enemies/InfectedWaveDirector.cs",
@@ -70,11 +71,16 @@ if package_manifest.get("dependencies", {}).get("com.unity.ugui") != "2.0.0":
     print("Unity UI package dependency is missing or has an unexpected version.")
     sys.exit(1)
 
+health = (ROOT / "UnityProject/Assets/Scripts/Player/PlayerHealth.cs").read_text(encoding="utf-8")
+health_ui = (ROOT / "UnityProject/Assets/Scripts/UI/HealthReadout.cs").read_text(encoding="utf-8")
 chaser = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedChaser.cs").read_text(encoding="utf-8")
 spawner = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedWaveDirector.cs").read_text(encoding="utf-8")
 mission = (ROOT / "UnityProject/Assets/Scripts/World/MissionController.cs").read_text(encoding="utf-8")
 game_flow = (ROOT / "UnityProject/Assets/Scripts/Core/GameFlowManager.cs").read_text(encoding="utf-8")
 
+if "HealthChanged" not in health or "playerHealth.HealthChanged += UpdateHealth" not in health_ui:
+    print("Player health and HUD event wiring do not match.")
+    sys.exit(1)
 if "SetTarget(" not in chaser or "chaser.SetTarget(playerTarget)" not in spawner:
     print("Infected spawner and chase target interface do not match.")
     sys.exit(1)
