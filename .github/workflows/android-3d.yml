@@ -21,6 +21,12 @@ jobs:
     runs-on: ubuntu-24.04
     container:
       image: barichello/godot-ci:4.6.1
+    env:
+      ANDROID_HOME: /usr/lib/android-sdk
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+      GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /root/debug.keystore
+      GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+      GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
     steps:
       - name: Check out project
         uses: actions/checkout@v4
@@ -37,6 +43,22 @@ jobs:
           godot --version
           test -d "$HOME/.local/share/godot/export_templates/4.6.1.stable"
 
+      - name: Install Android SDK packages required by Godot 4.6
+        run: |
+          apt-get update
+          apt-get install -y libfontconfig1 fonts-dejavu-core
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses >/dev/null
+          sdkmanager --sdk_root="$ANDROID_HOME" --install \
+            'platform-tools' \
+            'build-tools;35.0.1' \
+            'platforms;android-35' \
+            'cmdline-tools;latest' \
+            'cmake;3.10.2.4988404' \
+            'ndk;28.1.13356709'
+          test -x "$ANDROID_HOME/platform-tools/adb"
+          test -d "$ANDROID_HOME/platforms/android-35"
+          test -d "$ANDROID_HOME/build-tools/35.0.1"
+
       - name: Import project and validate scripts
         run: godot --headless --editor --path GodotProject --quit
 
@@ -46,7 +68,7 @@ jobs:
       - name: Export Android ARM64 debug APK
         run: |
           mkdir -p build/android
-          godot --headless --path GodotProject --export-debug "Android" build/android/DEAD_ZONE_OUTBREAK_3D.apk
+          godot --headless --verbose --path GodotProject --export-debug "Android" build/android/DEAD_ZONE_OUTBREAK_3D.apk
           test -s build/android/DEAD_ZONE_OUTBREAK_3D.apk
 
       - name: Upload APK
