@@ -7,6 +7,12 @@ public sealed class ResourcePickup : MonoBehaviour
     [SerializeField, Min(1)] private int amount = 1;
     [SerializeField] private bool destroyOnCollect = true;
 
+    public void Configure(SupplyType type, int quantity)
+    {
+        supplyType = type;
+        amount = Mathf.Max(1, quantity);
+    }
+
     private void Reset()
     {
         GetComponent<Collider>().isTrigger = true;
