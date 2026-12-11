@@ -23,6 +23,16 @@ public sealed class MissionController : MonoBehaviour
 
     private void Awake()
     {
+        Collider trigger = GetComponent<Collider>();
+        trigger.isTrigger = true;
+
+        if (GetComponent<Rigidbody>() == null)
+        {
+            Rigidbody body = gameObject.AddComponent<Rigidbody>();
+            body.isKinematic = true;
+            body.useGravity = false;
+        }
+
         if (inventory == null)
             inventory = FindFirstObjectByType<ResourceInventory>();
 
