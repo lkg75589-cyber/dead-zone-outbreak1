@@ -28,7 +28,9 @@ The pinned Editor version is Unity `6000.6.12f1` (Unity 6.7 LTS). The project us
    - Build Settings entries for both scenes.
 3. Open `Assets/Scenes/Outbreak.unity` and press Play.
 
-The generated scene is a graybox prototype. It uses built-in primitive meshes and simple UI so gameplay wiring can be tested before custom art and audio are added.
+The generated scene is a graybox prototype. It uses built-in primitive meshes and simple UI so gameplay wiring can be tested before custom art and audio are added. It includes an event-driven health readout and a local run-save component on the player.
+
+The run save stores player position, health, and scrap/food/medicine totals in `Application.persistentDataPath/dead_zone_outbreak_save.json`. It saves when the app loses focus, is paused by the operating system, or the player object is disabled. Loading occurs when the Outbreak scene starts. A defeated run is not written over the last valid save.
 
 ## Android packaging
 
