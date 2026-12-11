@@ -103,7 +103,11 @@ public static class PrototypeSceneBuilder
         CreateText("SettingsTitle", settings.transform, "SETTINGS", 34, new Vector2(0f, -55f), new Vector2(600f, 65f), TextAnchor.MiddleCenter);
         Slider volume = BuildSlider(settings.transform, "MasterVolume", "MASTER VOLUME", new Vector2(0f, -175f), 0f, 1f, 0.8f);
         Slider sensitivity = BuildSlider(settings.transform, "LookSensitivity", "LOOK SENSITIVITY", new Vector2(0f, -285f), 0.2f, 3f, 1f);
-        BuildButton(settings.transform, "SettingsBackButton", "BACK", new Vector2(0f, -410f), new Vector2(280f, 58f), flow.BackFromSettings);
+        CreateText("QualityLabel", settings.transform, "GRAPHICS QUALITY", 16, new Vector2(0f, -350f), new Vector2(420f, 30f), TextAnchor.MiddleCenter);
+        BuildButton(settings.transform, "LowQualityButton", "LOW", new Vector2(-145f, -380f), new Vector2(120f, 42f), settingsController.SetLowQuality);
+        BuildButton(settings.transform, "MediumQualityButton", "MEDIUM", new Vector2(0f, -380f), new Vector2(120f, 42f), settingsController.SetMediumQuality);
+        BuildButton(settings.transform, "HighQualityButton", "HIGH", new Vector2(145f, -380f), new Vector2(120f, 42f), settingsController.SetHighQuality);
+        BuildButton(settings.transform, "SettingsBackButton", "BACK", new Vector2(0f, -450f), new Vector2(240f, 48f), flow.BackFromSettings);
 
         SetObject(flow, "mainMenuPanel", menu);
         SetObject(flow, "settingsPanel", settings);
@@ -122,10 +126,8 @@ public static class PrototypeSceneBuilder
         CreateLight();
         CreateSolid("Ground", new Vector3(0f, -0.5f, 0f), new Vector3(42f, 1f, 42f), new Color(0.23f, 0.25f, 0.22f));
 
-        CreateSolid("Warehouse_A", new Vector3(-11f, 2f, 7f), new Vector3(7f, 4f, 5f), new Color(0.27f, 0.29f, 0.30f));
-        CreateSolid("Warehouse_B", new Vector3(10f, 2f, -9f), new Vector3(8f, 4f, 6f), new Color(0.25f, 0.27f, 0.29f));
-        CreateSolid("RoadBarrier_A", new Vector3(4f, 0.7f, 5f), new Vector3(4f, 1.4f, 0.8f), new Color(0.38f, 0.34f, 0.25f));
-        CreateSolid("RoadBarrier_B", new Vector3(-5f, 0.7f, -10f), new Vector3(4f, 1.4f, 0.8f), new Color(0.38f, 0.34f, 0.25f));
+        CreateSolid("DistrictProp_A", new Vector3(-18f, 1f, -5f), new Vector3(2f, 2f, 2f), new Color(0.30f, 0.32f, 0.31f));
+        CreateSolid("DistrictProp_B", new Vector3(18f, 1f, 6f), new Vector3(2f, 2f, 2f), new Color(0.30f, 0.32f, 0.31f));
 
         GameObject player = GameObject.CreatePrimitive(PrimitiveType.Capsule);
         player.name = "Player";
@@ -184,8 +186,12 @@ public static class PrototypeSceneBuilder
         CreateText("GameplaySettingsTitle", settingsPanel.transform, "SETTINGS", 34, new Vector2(0f, -55f), new Vector2(560f, 65f), TextAnchor.MiddleCenter);
         Slider gameVolume = BuildSlider(settingsPanel.transform, "MasterVolume", "MASTER VOLUME", new Vector2(0f, -175f), 0f, 1f, 0.8f);
         Slider gameSensitivity = BuildSlider(settingsPanel.transform, "LookSensitivity", "LOOK SENSITIVITY", new Vector2(0f, -285f), 0.2f, 3f, 1f);
-        BuildButton(settingsPanel.transform, "SettingsBackButton", "BACK", new Vector2(0f, -410f), new Vector2(280f, 58f), flow.BackFromSettings);
         SettingsController settingsController = flowObject.AddComponent<SettingsController>();
+        CreateText("GameplayQualityLabel", settingsPanel.transform, "GRAPHICS QUALITY", 16, new Vector2(0f, -350f), new Vector2(420f, 30f), TextAnchor.MiddleCenter);
+        BuildButton(settingsPanel.transform, "LowQualityButton", "LOW", new Vector2(-145f, -380f), new Vector2(120f, 42f), settingsController.SetLowQuality);
+        BuildButton(settingsPanel.transform, "MediumQualityButton", "MEDIUM", new Vector2(0f, -380f), new Vector2(120f, 42f), settingsController.SetMediumQuality);
+        BuildButton(settingsPanel.transform, "HighQualityButton", "HIGH", new Vector2(145f, -380f), new Vector2(120f, 42f), settingsController.SetHighQuality);
+        BuildButton(settingsPanel.transform, "SettingsBackButton", "BACK", new Vector2(0f, -450f), new Vector2(240f, 48f), flow.BackFromSettings);
         SetObject(settingsController, "masterVolumeSlider", gameVolume);
         SetObject(settingsController, "lookSensitivitySlider", gameSensitivity);
 
