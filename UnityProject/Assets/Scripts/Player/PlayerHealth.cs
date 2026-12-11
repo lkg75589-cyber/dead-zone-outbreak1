@@ -46,6 +46,12 @@ public sealed class PlayerHealth : MonoBehaviour
         NotifyHealthChanged();
     }
 
+    public void SetCurrentHealth(int value)
+    {
+        CurrentHealth = Mathf.Clamp(value, 1, maxHealth);
+        NotifyHealthChanged();
+    }
+
     private void NotifyHealthChanged()
     {
         HealthChanged?.Invoke(CurrentHealth, maxHealth);
