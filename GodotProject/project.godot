@@ -19,6 +19,7 @@ window/handheld/orientation=1
 3d/default_gravity=22.0
 
 [rendering]
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
 environment/defaults/default_clear_color=Color(0.22, 0.62, 0.84, 1)
