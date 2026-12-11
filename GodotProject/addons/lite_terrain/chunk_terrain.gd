@@ -329,10 +329,10 @@ func _biomes() -> TerrainBiomes:
 ## No sliders of its own on purpose: a second copy of these numbers is another landscape in one world.
 func _proc_params() -> Dictionary:
 	var p := LiteTerrainGen.default_params()
-	p["scale"] = 150.0
-	p["power"] = 2.0
-	p["amplitude"] = 13.0
-	p["mountains"] = 0.12
+	p["scale"] = 190.0
+	p["power"] = 2.15
+	p["amplitude"] = 25.0
+	p["mountains"] = 0.19
 	p["canyon"] = false
 	return p
 
