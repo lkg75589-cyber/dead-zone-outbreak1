@@ -30,6 +30,11 @@ public sealed class InfectedChaser : MonoBehaviour
         }
     }
 
+    public void SetTarget(Transform newTarget)
+    {
+        target = newTarget;
+    }
+
     private void Update()
     {
         if (target == null)
