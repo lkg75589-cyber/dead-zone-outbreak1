@@ -9,6 +9,8 @@ public sealed class InfectedChaser : MonoBehaviour
     [SerializeField] private float contactRange = 1.6f;
     [SerializeField] private float contactCooldown = 1.5f;
     [SerializeField] private int contactDamage = 8;
+    [SerializeField] private float fallbackSpeed = 2.2f;
+    [SerializeField] private float fallbackTurnSpeed = 240f;
 
     private NavMeshAgent agent;
     private float nextContactTime;
@@ -30,19 +32,30 @@ public sealed class InfectedChaser : MonoBehaviour
 
     private void Update()
     {
-        if (target == null || !agent.isOnNavMesh)
+        if (target == null)
             return;
 
-        float distance = Vector3.Distance(transform.position, target.position);
+        Vector3 offset = target.position - transform.position;
+        offset.y = 0f;
+        float distance = offset.magnitude;
         bool detected = distance <= detectionRange;
 
-        agent.isStopped = !detected;
-        if (!detected)
-            return;
+        if (agent.isOnNavMesh)
+        {
+            agent.isStopped = !detected;
+            if (detected)
+                agent.SetDestination(target.position);
+        }
+        else if (detected && distance > contactRange && offset.sqrMagnitude > 0.001f)
+        {
+            Quaternion desiredRotation = Quaternion.LookRotation(offset.normalized);
+            transform.rotation = Quaternion.RotateTowards(
+                transform.rotation, desiredRotation, fallbackTurnSpeed * Time.deltaTime);
+            transform.position = Vector3.MoveTowards(
+                transform.position, target.position, fallbackSpeed * Time.deltaTime);
+        }
 
-        agent.SetDestination(target.position);
-
-        if (distance <= contactRange && Time.time >= nextContactTime)
+        if (detected && distance <= contactRange && Time.time >= nextContactTime)
         {
             PlayerHealth health = target.GetComponent<PlayerHealth>();
             if (health != null)
