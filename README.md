@@ -1,36 +1,34 @@
 # DEAD ZONE: OUTBREAK
 
-An Android-first 3D zombie-survival game project.
+An Android-first, first-person 3D survival game prototype.
 
-## Project direction
+## Runtime direction
 
-- Target: Android APK
-- Perspective: first-person
-- Primary engine and gameplay layer: Unity with C#
-- Native performance modules: C/C++ only where profiling demonstrates a real need
-- Python: development tools, asset/data pipelines, and automated validation
-- HTML/CSS/JavaScript: optional companion tools or web-based interfaces, not a required runtime dependency
-- Godot/GDScript: documented as an alternative prototype path, not mixed into the Unity runtime
+- Unity + C#: primary game runtime.
+- C/C++: optional native modules only when profiling proves a performance benefit.
+- Python: offline content tools, validation, and build helpers.
+- HTML/CSS/JavaScript: optional companion tools, not required by the Android game.
+- GDScript: separate Godot experiment only; not mixed into the Unity runtime.
 
-## Development principles
+The project deliberately does not force every language into the same game process. Each technology must have a real job.
 
-1. Build a small, playable vertical slice before expanding the world.
-2. Keep Android performance, memory use, touch controls, and storage limits in scope from the beginning.
-3. Avoid adding languages or native modules without a concrete purpose.
-4. Keep third-party assets and dependencies licensed and documented.
-5. Never describe a build as installable until the APK has been produced and tested.
+## Current source systems
 
-## Planned milestones
+- First-person movement with keyboard/mouse fallback.
+- Android touch movement and look input components.
+- Player health and defeat flow.
+- Basic infected pursuit and contact damage.
+- Health pickups and a resource inventory for scrap, food, and medicine.
+- A supply-collection objective and extraction trigger.
+- Main menu, pause, settings, restart, game-over, and victory state controllers.
+- Python repository structure validation.
 
-- [ ] Architecture and repository structure
-- [ ] Unity project baseline and Android build configuration
-- [ ] Player movement, camera, and touch controls
-- [ ] One test environment and basic zombie behavior
-- [ ] Interaction, inventory, and resource loop
-- [ ] Audio, UI, save system, and optimization
-- [ ] Automated validation and Android APK build
-- [ ] Device testing and release packaging
+## First playable slice
 
-## Repository status
+Explore one compact abandoned district, collect at least three scrap units and one medicine supply, then reach the extraction zone while avoiding infected.
 
-This repository currently contains the project plan. The playable game and APK are not built yet.
+## Progress and limits
+
+This repository contains source code and setup documentation. Unity scenes, prefabs, art/audio assets, and an installable APK are not yet generated or tested. Some systems still require Unity Inspector wiring as described in the setup guides.
+
+No APK is described as ready until a real build has completed and has been tested on an Android device.
