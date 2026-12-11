@@ -5,8 +5,8 @@ A first-person mobile island survival prototype made for Android landscape mode.
 ## Visual and gameplay target
 
 - Bright tropical island with procedural grassy terrain, sandy shoreline and surrounding water.
-- Palm trees, boulders, shrubs, a small pond and a wandering rabbit.
-- First-person camera with visible hands, touch movement/look controls, sprint, jump and contextual gather action.
+- CC0 Kenney palm and oak models, imported boulders arranged as a natural valley, instanced grass clumps, a small pond and a wandering rabbit.
+- First-person camera with a 102° horizontal field of view, smaller corner-positioned hands, touch movement/look controls, sprint, jump and contextual gather action.
 - Health, hunger and thirst meters, resource slots, level/XP, coins and a pause panel.
 - Collect driftwood, stone, berries, coconuts and plant fibre. Drink from the pond and eat berries to restore hunger.
 - No network access is needed while playing.
