@@ -100,7 +100,7 @@ public sealed class GameFlowManager : MonoBehaviour
         SetPanel(pausePanel, next == GameState.Paused);
         SetPanel(gameOverPanel, next == GameState.GameOver);
         SetPanel(victoryPanel, next == GameState.Victory);
-        SetPanel(hudRoot, next == GameState.Playing || next == GameState.Paused);
+        SetPanel(hudRoot, next == GameState.Playing);
     }
 
     private static void SetPanel(GameObject panel, bool visible)
