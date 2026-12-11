@@ -3,14 +3,7 @@ using UnityEngine.SceneManagement;
 
 public sealed class GameFlowManager : MonoBehaviour
 {
-    public enum GameState
-    {
-        MainMenu,
-        Playing,
-        Paused,
-        Settings,
-        GameOver
-    }
+    public enum GameState { MainMenu, Playing, Paused, Settings, GameOver }
 
     [Header("Panels")]
     [SerializeField] private GameObject mainMenuPanel;
@@ -26,7 +19,11 @@ public sealed class GameFlowManager : MonoBehaviour
 
     private void Start()
     {
-        ShowMainMenu();
+        Time.timeScale = 1f;
+        if (SceneManager.GetActiveScene().name == gameplaySceneName)
+            SetState(GameState.Playing);
+        else
+            SetState(GameState.MainMenu);
     }
 
     public void StartGame()
@@ -38,15 +35,12 @@ public sealed class GameFlowManager : MonoBehaviour
             SceneManager.LoadScene(gameplaySceneName);
             return;
         }
-
         SetState(GameState.Playing);
     }
 
     public void PauseGame()
     {
-        if (State != GameState.Playing)
-            return;
-
+        if (State != GameState.Playing) return;
         SetState(GameState.Paused);
         Time.timeScale = 0f;
     }
@@ -63,15 +57,14 @@ public sealed class GameFlowManager : MonoBehaviour
         SetState(GameState.MainMenu);
     }
 
-    public void ShowSettings()
-    {
-        SetState(GameState.Settings);
-    }
+    public void ShowSettings() => SetState(GameState.Settings);
 
     public void BackFromSettings()
     {
         if (State == GameState.Settings)
-            ShowMainMenu();
+            SetState(SceneManager.GetActiveScene().name == gameplaySceneName
+                ? GameState.Paused
+                : GameState.MainMenu);
     }
 
     public void ShowGameOver()
@@ -104,8 +97,7 @@ public sealed class GameFlowManager : MonoBehaviour
 
     private static void SetPanel(GameObject panel, bool visible)
     {
-        if (panel != null)
-            panel.SetActive(visible);
+        if (panel != null) panel.SetActive(visible);
     }
 
     private void OnDestroy()
