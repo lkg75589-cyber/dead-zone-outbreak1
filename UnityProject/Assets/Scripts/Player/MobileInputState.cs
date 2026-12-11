@@ -6,7 +6,14 @@ public static class MobileInputState
     public static Vector2 Look { get; set; }
     public static bool SprintHeld { get; set; }
 
-    public static void ResetFrameLook()
+    public static Vector2 ConsumeLook()
+    {
+        Vector2 value = Look;
+        Look = Vector2.zero;
+        return value;
+    }
+
+    public static void ClearLook()
     {
         Look = Vector2.zero;
     }
