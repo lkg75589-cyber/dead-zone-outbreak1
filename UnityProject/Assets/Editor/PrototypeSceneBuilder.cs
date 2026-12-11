@@ -131,6 +131,7 @@ public static class PrototypeSceneBuilder
         player.name = "Player";
         player.transform.position = new Vector3(0f, 0f, -2f);
         Object.DestroyImmediate(player.GetComponent<CapsuleCollider>());
+        Object.DestroyImmediate(player.GetComponent<MeshRenderer>());
         CharacterController characterController = player.AddComponent<CharacterController>();
         characterController.height = 2f;
         characterController.radius = 0.38f;
@@ -153,14 +154,13 @@ public static class PrototypeSceneBuilder
         GameFlowManager flow = flowObject.AddComponent<GameFlowManager>();
 
         Canvas canvas = CreateCanvas();
-        CreateTouchSurface(canvas.transform, "MoveTouchSurface", MobileTouchSurface.SurfaceMode.MoveJoystick,
-            new Vector2(0f, 0f), new Vector2(0.48f, 1f));
-        CreateTouchSurface(canvas.transform, "LookTouchSurface", MobileTouchSurface.SurfaceMode.LookDrag,
-            new Vector2(0.52f, 0f), new Vector2(1f, 1f));
-
         GameObject hud = new GameObject("HudRoot", typeof(RectTransform));
         hud.transform.SetParent(canvas.transform, false);
         Stretch(hud.GetComponent<RectTransform>(), Vector2.zero, Vector2.one);
+        CreateTouchSurface(hud.transform, "MoveTouchSurface", MobileTouchSurface.SurfaceMode.MoveJoystick,
+            new Vector2(0f, 0f), new Vector2(0.48f, 1f));
+        CreateTouchSurface(hud.transform, "LookTouchSurface", MobileTouchSurface.SurfaceMode.LookDrag,
+            new Vector2(0.52f, 0f), new Vector2(1f, 1f));
 
         Text objectiveText = CreateText("ObjectiveText", hud.transform,
             "OBJECTIVE: collect supplies and reach extraction.", 20,
