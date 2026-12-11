@@ -52,6 +52,10 @@ public sealed class SettingsController : MonoBehaviour
     {
         LookSensitivity = Mathf.Clamp(value, 0.2f, 3f);
         PlayerPrefs.SetFloat(SensitivityKey, LookSensitivity);
+
+        PlayerMotor motor = FindFirstObjectByType<PlayerMotor>();
+        if (motor != null)
+            motor.SetTouchLookSensitivity(LookSensitivity);
     }
 
     public void SetQuality(int index)
