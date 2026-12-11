@@ -102,10 +102,16 @@ public sealed class RunSaveSystem : MonoBehaviour
 
     public void DeleteSave()
     {
+        DeleteStoredRun();
+    }
+
+    public static void DeleteStoredRun()
+    {
+        string path = Path.Combine(Application.persistentDataPath, "dead_zone_outbreak_save.json");
         try
         {
-            if (File.Exists(SavePath))
-                File.Delete(SavePath);
+            if (File.Exists(path))
+                File.Delete(path);
         }
         catch (Exception exception)
         {
