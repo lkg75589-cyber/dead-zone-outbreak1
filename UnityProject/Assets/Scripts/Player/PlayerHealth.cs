@@ -26,7 +26,12 @@ public sealed class PlayerHealth : MonoBehaviour
         onHealthChanged?.Invoke(CurrentHealth, maxHealth);
 
         if (IsDefeated)
+        {
             onDefeated?.Invoke();
+            GameFlowManager flow = FindFirstObjectByType<GameFlowManager>();
+            if (flow != null)
+                flow.ShowGameOver();
+        }
     }
 
     public void RestoreHealth(int amount)
