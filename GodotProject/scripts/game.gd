@@ -2,6 +2,10 @@ extends Node3D
 
 const TerrainScript = preload("res://addons/lite_terrain/chunk_terrain.gd")
 const BiomesScript = preload("res://addons/lite_terrain/terrain_biomes.gd")
+const PalmScene: PackedScene = preload("res://Assets/Kenney/tree_palm.glb")
+const OakScene: PackedScene = preload("res://Assets/Kenney/tree_oak.glb")
+const LargeRockScene: PackedScene = preload("res://Assets/Kenney/rock_large.glb")
+const MediumRockScene: PackedScene = preload("res://Assets/Kenney/rock_medium.glb")
 
 var terrain
 var player: CharacterBody3D
@@ -62,10 +66,10 @@ func _build_environment() -> void:
 	var world := WorldEnvironment.new()
 	var environment := Environment.new()
 	var sky_material := ProceduralSkyMaterial.new()
-	sky_material.sky_top_color = Color(0.08, 0.43, 0.78)
-	sky_material.sky_horizon_color = Color(0.22, 0.77, 0.89)
-	sky_material.ground_bottom_color = Color(0.14, 0.25, 0.22)
-	sky_material.ground_horizon_color = Color(0.37, 0.67, 0.68)
+	sky_material.sky_top_color = Color(0.045, 0.28, 0.66)
+	sky_material.sky_horizon_color = Color(0.30, 0.69, 0.86)
+	sky_material.ground_bottom_color = Color(0.12, 0.19, 0.16)
+	sky_material.ground_horizon_color = Color(0.34, 0.56, 0.54)
 	sky_material.sun_angle_max = 28.0
 	sky_material.use_debanding = true
 	var sky := Sky.new()
@@ -74,11 +78,11 @@ func _build_environment() -> void:
 	environment.sky = sky
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color(0.62, 0.72, 0.74)
-	environment.ambient_light_energy = 0.82
+	environment.ambient_light_energy = 0.68
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment.fog_enabled = true
 	environment.fog_light_color = Color(0.49, 0.76, 0.79)
-	environment.fog_density = 0.0016
+	environment.fog_density = 0.0009
 	world.environment = environment
 	add_child(world)
 
@@ -126,21 +130,22 @@ func _build_player() -> void:
 
 	camera = Camera3D.new()
 	camera.current = true
-	camera.fov = 78.0
+	camera.keep_aspect = Camera3D.KEEP_WIDTH
+	camera.fov = 102.0
 	camera.near = 0.055
-	camera.far = 420.0
+	camera.far = 520.0
 	pivot.add_child(camera)
 
-	var skin := _material(Color(0.72, 0.49, 0.34), 0.82)
-	var sleeve := _material(Color(0.24, 0.34, 0.25), 0.9)
-	_add_hand(Vector3(-0.39, -0.43, -0.75), -0.30, skin, sleeve)
-	_add_hand(Vector3(0.39, -0.43, -0.75), 0.30, skin, sleeve)
+	var skin := _material(Color(0.65, 0.43, 0.30), 0.82)
+	var sleeve := _material(Color(0.23, 0.29, 0.22), 0.94)
+	_add_hand(Vector3(-0.53, -0.46, -0.94), -0.24, skin, sleeve)
+	_add_hand(Vector3(0.53, -0.46, -0.94), 0.24, skin, sleeve)
 
 func _add_hand(pos: Vector3, tilt: float, skin: Material, sleeve: Material) -> void:
 	var arm := MeshInstance3D.new()
 	var arm_mesh := CapsuleMesh.new()
-	arm_mesh.radius = 0.12
-	arm_mesh.height = 0.54
+	arm_mesh.radius = 0.085
+	arm_mesh.height = 0.40
 	arm.mesh = arm_mesh
 	arm.material_override = sleeve
 	arm.position = pos + Vector3(0.0, -0.13, 0.08)
@@ -149,7 +154,7 @@ func _add_hand(pos: Vector3, tilt: float, skin: Material, sleeve: Material) -> v
 
 	var wrist := MeshInstance3D.new()
 	var wrist_mesh := SphereMesh.new()
-	wrist_mesh.radius = 0.145
+	wrist_mesh.radius = 0.105
 	wrist.mesh = wrist_mesh
 	wrist.material_override = skin
 	wrist.scale = Vector3(1.0, 0.88, 0.8)
@@ -158,7 +163,7 @@ func _add_hand(pos: Vector3, tilt: float, skin: Material, sleeve: Material) -> v
 
 	var knuckles := MeshInstance3D.new()
 	var knuckle_mesh := SphereMesh.new()
-	knuckle_mesh.radius = 0.11
+	knuckle_mesh.radius = 0.085
 	knuckles.mesh = knuckle_mesh
 	knuckles.material_override = skin
 	knuckles.scale = Vector3(1.25, 0.8, 0.9)
@@ -169,11 +174,11 @@ func _build_terrain() -> void:
 	var biomes = BiomesScript.new()
 	biomes.biome_bias = 0.22
 	biomes.biome_contrast = 2.0
-	biomes.color_grass = Color(0.30, 0.49, 0.20)
-	biomes.color_sand = Color(0.73, 0.66, 0.43)
-	biomes.grass_density = 0.95
-	biomes.grass_height = 0.24
-	biomes.grass_shade = 0.86
+	biomes.color_grass = Color(0.22, 0.31, 0.17)
+	biomes.color_sand = Color(0.66, 0.57, 0.38)
+	biomes.grass_density = 1.0
+	biomes.grass_height = 0.20
+	biomes.grass_shade = 0.74
 	biomes.desert_on = false
 	biomes.canyon_on = false
 	biomes.mountains_on = false
@@ -212,32 +217,38 @@ func _spawn_island() -> void:
 	rng.seed = 7242026
 	_spawn_beach()
 	_spawn_pond(Vector2(17.0, -8.0))
-	for i in range(17):
+	for i in range(21):
 		var angle := rng.randf_range(0.0, TAU)
-		var radius := rng.randf_range(23.0, 70.0)
+		var radius := rng.randf_range(20.0, 67.0)
 		var x := cos(angle) * radius
 		var z := sin(angle) * radius
-		if Vector2(x, z).length() < 18.0:
+		if Vector2(x, z).length() < 17.0:
 			continue
-		_spawn_palm(x, z, rng.randf_range(0.82, 1.22), rng.randf_range(-0.18, 0.18))
-	for i in range(28):
+		_spawn_palm(x, z, rng.randf_range(0.92, 1.26), rng.randf_range(-0.10, 0.10))
+	_spawn_ridge(rng)
+	for i in range(16):
 		var angle := rng.randf_range(0.0, TAU)
-		var radius := rng.randf_range(27.0, 91.0)
+		var radius := rng.randf_range(24.0, 60.0)
+		_spawn_oak(cos(angle) * radius, sin(angle) * radius, rng.randf_range(0.82, 1.12))
+	for i in range(22):
+		var angle := rng.randf_range(0.0, TAU)
+		var radius := rng.randf_range(22.0, 63.0)
 		var x := cos(angle) * radius
 		var z := sin(angle) * radius
-		_spawn_rock(x, z, rng.randf_range(0.55, 1.75), rng)
-	for i in range(7):
+		_spawn_rock(x, z, rng.randf_range(4.2, 7.5), rng)
+	for i in range(24):
 		var angle := rng.randf_range(0.0, TAU)
 		var radius := rng.randf_range(24.0, 75.0)
 		_spawn_shrub(cos(angle) * radius, sin(angle) * radius, rng)
-	for i in range(22):
+	_spawn_grass_field(rng)
+	for i in range(30):
 		var angle := rng.randf_range(0.0, TAU)
-		var radius := rng.randf_range(11.0, 82.0)
+		var radius := rng.randf_range(9.0, 73.0)
 		var x := cos(angle) * radius
 		var z := sin(angle) * radius
 		var kind: String = ["wood", "stone", "berry", "coconut", "fiber"][rng.randi_range(0, 4)]
 		_spawn_pickup(kind, x, z, rng)
-	_spawn_rabbit(Vector3(5.0, 0.0, -7.0))
+	_spawn_rabbit(Vector3(-5.0, 0.0, -9.0))
 
 
 func _spawn_beach() -> void:
@@ -289,50 +300,118 @@ func _spawn_pond(point: Vector2) -> void:
 
 func _spawn_palm(x: float, z: float, size: float, bend: float) -> void:
 	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
-	var tree := Node3D.new()
+	var tree := PalmScene.instantiate() as Node3D
+	if tree == null:
+		return
 	tree.position = Vector3(x, y, z)
-	tree.scale = Vector3.ONE * size
+	tree.scale = Vector3.ONE * size * 4.8
+	tree.rotation.y = randf_range(0.0, TAU)
+	tree.rotation.z = bend
 	add_child(tree)
 
-	var trunk := MeshInstance3D.new()
-	var trunk_mesh := CylinderMesh.new()
-	trunk_mesh.top_radius = 0.13
-	trunk_mesh.bottom_radius = 0.29
-	trunk_mesh.height = 6.2
-	trunk_mesh.radial_segments = 9
-	trunk.mesh = trunk_mesh
-	trunk.material_override = _material(Color(0.38, 0.25, 0.13), 0.93)
-	trunk.position = Vector3(0.0, 3.0, 0.0)
-	trunk.rotation.z = bend
-	tree.add_child(trunk)
+func _spawn_oak(x: float, z: float, size: float) -> void:
+	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
+	var tree := OakScene.instantiate() as Node3D
+	if tree == null:
+		return
+	tree.position = Vector3(x, y, z)
+	tree.scale = Vector3.ONE * size * 4.3
+	tree.rotation.y = randf_range(0.0, TAU)
+	add_child(tree)
 
-	var crown_y := 6.0
-	for i in range(8):
-		var leaf := MeshInstance3D.new()
-		var leaf_mesh := SphereMesh.new()
-		leaf_mesh.radius = 1.0
-		leaf_mesh.height = 0.36
-		leaf_mesh.radial_segments = 8
-		leaf_mesh.rings = 4
-		leaf.mesh = leaf_mesh
-		leaf.material_override = _material(Color(0.18 + randf() * 0.05, 0.38 + randf() * 0.10, 0.12), 0.88)
-		var a := TAU * float(i) / 8.0
-		leaf.position = Vector3(cos(a) * 1.05, crown_y - 0.25, sin(a) * 1.05)
-		leaf.rotation.y = -a
-		leaf.rotation.z = -0.18
-		leaf.scale = Vector3(2.25, 0.14, 0.39)
-		tree.add_child(leaf)
+func _spawn_ridge(rng: RandomNumberGenerator) -> void:
+	for side in [-1.0, 1.0]:
+		for i in range(9):
+			var z := -8.0 - float(i) * 5.0
+			var x := side * (11.5 + sin(float(i) * 0.72) * 1.8)
+			_spawn_rock(x, z, rng.randf_range(11.0, 15.0), rng)
+			if i % 2 == 0:
+				_spawn_rock(x + side * 4.0, z - 1.8, rng.randf_range(7.5, 10.0), rng)
+		for i in range(3):
+			var z := -15.0 - float(i) * 13.0
+			var x := side * rng.randf_range(22.0, 28.0)
+			_spawn_rock(x, z, rng.randf_range(9.0, 12.0), rng)
 
-	for i in range(4):
-		var coconut := MeshInstance3D.new()
-		var fruit := SphereMesh.new()
-		fruit.radius = 0.22
-		fruit.height = 0.38
-		coconut.mesh = fruit
-		coconut.material_override = _material(Color(0.31, 0.20, 0.10), 0.9)
-		var a := TAU * float(i) / 4.0
-		coconut.position = Vector3(cos(a) * 0.23, crown_y - 0.5, sin(a) * 0.23)
-		tree.add_child(coconut)
+func _spawn_rock(x: float, z: float, size: float, rng: RandomNumberGenerator) -> void:
+	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
+	var rock := StaticBody3D.new()
+	rock.position = Vector3(x, y + size * 0.14, z)
+	rock.scale = Vector3(size * 1.12, size * 0.88, size)
+	rock.rotation.y = rng.randf_range(0.0, TAU)
+	add_child(rock)
+
+	var model_scene: PackedScene = LargeRockScene if size >= 9.0 else MediumRockScene
+	var model := model_scene.instantiate() as Node3D
+	if model != null:
+		model.rotation = Vector3(
+			rng.randf_range(-0.16, 0.16),
+			rng.randf_range(0.0, TAU),
+			rng.randf_range(-0.12, 0.12)
+		)
+		rock.add_child(model)
+
+	var shape := SphereShape3D.new()
+	shape.radius = 0.43
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	rock.add_child(collision)
+
+func _make_grass_clump_mesh() -> ArrayMesh:
+	var surface := SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(7):
+		var angle := TAU * float(i) / 7.0
+		var direction := Vector3(cos(angle), 0.0, sin(angle))
+		var side := Vector3(-direction.z, 0.0, direction.x) * 0.045
+		var base := direction * 0.025
+		var tip := base + direction * 0.13 + Vector3(0.0, 0.28 + 0.08 * float(i % 3), 0.0)
+		var shade := 0.82 + float(i % 3) * 0.07
+		surface.set_color(Color(0.16 * shade, 0.27 * shade, 0.12 * shade, 1.0))
+		surface.add_vertex(base - side)
+		surface.set_color(Color(0.25 * shade, 0.39 * shade, 0.16 * shade, 1.0))
+		surface.add_vertex(tip)
+		surface.set_color(Color(0.18 * shade, 0.31 * shade, 0.12 * shade, 1.0))
+		surface.add_vertex(base + side)
+	surface.generate_normals()
+	return surface.commit()
+
+func _spawn_grass_field(rng: RandomNumberGenerator) -> void:
+	var mesh := _make_grass_clump_mesh()
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color.WHITE
+	material.vertex_color_use_as_albedo = true
+	material.roughness = 0.96
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mesh.surface_set_material(0, material)
+
+	var clusters: Array[Vector2] = []
+	for i in range(24):
+		var angle := rng.randf_range(0.0, TAU)
+		var radius := rng.randf_range(10.0, 58.0)
+		clusters.append(Vector2(cos(angle) * radius, sin(angle) * radius))
+
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = 780
+	for i in range(multimesh.instance_count):
+		var center := clusters[rng.randi_range(0, clusters.size() - 1)]
+		var x := center.x + rng.randf_range(-5.0, 5.0)
+		var z := center.y + rng.randf_range(-5.0, 5.0)
+		if Vector2(x, z).length() > 62.0:
+			x *= 0.82
+			z *= 0.82
+		var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z)) + 0.015
+		var scale := rng.randf_range(0.65, 1.35)
+		var rotation := rng.randf_range(0.0, TAU)
+		var basis := Basis(Vector3.UP, rotation).scaled(Vector3(scale, scale, scale))
+		multimesh.set_instance_transform(i, Transform3D(basis, Vector3(x, y, z)))
+
+	var grass := MultiMeshInstance3D.new()
+	grass.name = "IslandGrass"
+	grass.multimesh = multimesh
+	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(grass)
 
 func _spawn_rock(x: float, z: float, size: float, rng: RandomNumberGenerator) -> void:
 	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
