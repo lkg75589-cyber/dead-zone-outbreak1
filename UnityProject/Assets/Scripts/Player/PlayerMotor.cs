@@ -30,11 +30,6 @@ public sealed class PlayerMotor : MonoBehaviour
         Look();
     }
 
-    private void LateUpdate()
-    {
-        MobileInputState.ResetFrameLook();
-    }
-
     public void SetTouchLookSensitivity(float value)
     {
         touchLookSensitivity = Mathf.Clamp(value, 0.2f, 3f);
@@ -62,7 +57,7 @@ public sealed class PlayerMotor : MonoBehaviour
             return;
 
         Vector2 mouseLook = new Vector2(Input.GetAxis("Mouse X"), Input.GetAxis("Mouse Y")) * mouseLookSensitivity;
-        Vector2 look = mouseLook + MobileInputState.Look * touchLookSensitivity;
+        Vector2 look = mouseLook + MobileInputState.ConsumeLook() * touchLookSensitivity;
         transform.Rotate(Vector3.up * look.x);
         pitch = Mathf.Clamp(pitch - look.y, -maxLookAngle, maxLookAngle);
         cameraPivot.localRotation = Quaternion.Euler(pitch, 0f, 0f);
