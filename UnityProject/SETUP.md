@@ -1,31 +1,43 @@
-# Unity prototype setup
+# Unity project setup and Android prototype build
 
-This repository currently holds source scripts and project documentation. It is not yet a complete Unity project and cannot produce an APK as-is.
+## Current repository contents
 
-## Create the editor project
+The repository currently contains Unity Assets source and an Editor scene builder. The Editor builder is designed to generate the actual scenes and prefab from inside Unity; it does not run in GitHub's source-check workflow.
 
-1. Install a Unity LTS release with Android Build Support, Android SDK & NDK Tools, and OpenJDK modules.
-2. In Unity Hub, create a 3D Core project in the repository's `UnityProject` folder.
-3. Keep the existing `Assets/Scripts` directory when Unity creates the project.
-4. Use the built-in Input Manager for this first desktop-testable script pass. A later milestone will replace/extend input with on-screen Android controls.
-5. Create a test scene and add a floor with a collider.
-6. Create a Player object with a CharacterController and PlayerHealth; add PlayerMotor and assign the camera pivot.
-7. Create an Infected object with a NavMeshAgent and InfectedChaser. Bake a NavMesh for the floor and ensure the agent can navigate it.
-8. Create a pickup object with a trigger collider and HealthPickup.
-9. Test movement, chase behavior, health changes, and pickup collection in the Editor before attempting Android packaging.
+## Prepare the Unity project
+
+1. Install Unity Hub and a Unity Editor version 2022.2 or newer.
+2. Add Android Build Support, Android SDK & NDK Tools, and OpenJDK modules to that Editor installation.
+3. Create or open a Unity 3D project.
+4. Copy/merge the repository's `UnityProject/Assets` folder into that project's root `Assets` folder. Keep the repository's subfolders intact.
+5. Confirm the Unity UI package is available because the runtime uses `UnityEngine.UI`.
+
+## Generate prototype scenes
+
+1. Open the project in the Unity Editor.
+2. Wait for scripts to compile. Resolve any Editor Console errors before continuing.
+3. Use the top menu: `DEAD ZONE > Build Prototype Scenes`.
+4. The tool generates:
+   - `Assets/Scenes/MainMenu.unity`
+   - `Assets/Scenes/Outbreak.unity`
+   - `Assets/Prefabs/Infected.prefab`
+   - Build Settings entries for both scenes.
+5. Open `Assets/Scenes/Outbreak.unity` and press Play.
+
+The generated scene is a graybox prototype. It uses built-in primitive meshes and simple UI so gameplay wiring can be tested before custom art and audio are added.
 
 ## Android packaging
 
-1. Switch the Unity build target to Android.
-2. Set a unique application identifier and supported minimum Android API level.
-3. Configure orientation and quality settings for landscape mobile play.
-4. Build a development APK and install it on a physical Android device.
-5. Record device model, Android version, frame rate, memory use, and any runtime errors.
+1. In Build Settings, select Android and confirm MainMenu is first and Outbreak is second.
+2. In Player Settings, use a unique application identifier and a landscape orientation.
+3. Select ARM64 for current Android devices.
+4. Build an APK and install it on a physical Android device.
+5. Test touch movement, looking, resource collection, infected contact, pause/resume, mission extraction, and game-over handling.
 
 ## Known limitations
 
-- No Unity scene, prefabs, materials, audio, or art assets are committed yet.
-- PlayerMotor currently uses legacy Input Manager axes; on-screen touch controls are not implemented.
-- InfectedChaser requires a baked NavMesh.
-- C/C++ plugins are intentionally not included until a measured performance need exists.
-- No APK has been built or tested.
+- This repository does not yet include a Unity Editor version pin or Unity license for automated Unity builds.
+- The Editor scene builder has been committed but has not yet been executed in a Unity Editor here.
+- The infected fallback movement is direct-line movement when there is no baked NavMesh; it does not route around walls.
+- The generated scene uses prototype primitive art and placeholder UI.
+- No APK has been built or device-tested.
