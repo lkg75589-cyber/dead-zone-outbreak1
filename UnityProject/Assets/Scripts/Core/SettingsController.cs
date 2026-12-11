@@ -65,6 +65,10 @@ public sealed class SettingsController : MonoBehaviour
         PlayerPrefs.SetInt(QualityKey, safeIndex);
     }
 
+    public void SetLowQuality() => SetQuality(0);
+    public void SetMediumQuality() => SetQuality(1);
+    public void SetHighQuality() => SetQuality(2);
+
     public void SaveSettings()
     {
         PlayerPrefs.Save();
