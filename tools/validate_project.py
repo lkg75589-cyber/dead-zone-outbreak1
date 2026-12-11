@@ -13,6 +13,7 @@ REQUIRED_FILES = [
     "UnityProject/ProjectSettings/ProjectVersion.txt",
     "UnityProject/Packages/manifest.json",
     "UnityProject/Assets/Editor/PrototypeSceneBuilder.cs",
+    "UnityProject/Assets/Editor/DeadZoneBuildCommand.cs",
     "UnityProject/Assets/Scripts/Player/PlayerMotor.cs",
     "UnityProject/Assets/Scripts/Player/PlayerHealth.cs",
     "UnityProject/Assets/Scripts/UI/HealthReadout.cs",
@@ -77,6 +78,8 @@ health_ui = (ROOT / "UnityProject/Assets/Scripts/UI/HealthReadout.cs").read_text
 chaser = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedChaser.cs").read_text(encoding="utf-8")
 spawner = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedWaveDirector.cs").read_text(encoding="utf-8")
 mission = (ROOT / "UnityProject/Assets/Scripts/World/MissionController.cs").read_text(encoding="utf-8")
+resource_pickup = (ROOT / "UnityProject/Assets/Scripts/World/ResourcePickup.cs").read_text(encoding="utf-8")
+build_command = (ROOT / "UnityProject/Assets/Editor/DeadZoneBuildCommand.cs").read_text(encoding="utf-8")
 game_flow = (ROOT / "UnityProject/Assets/Scripts/Core/GameFlowManager.cs").read_text(encoding="utf-8")
 save_system = (ROOT / "UnityProject/Assets/Scripts/Core/RunSaveSystem.cs").read_text(encoding="utf-8")
 
@@ -94,6 +97,15 @@ if "gameFlow.CompleteMission()" not in mission or "CompleteMission()" not in gam
     sys.exit(1)
 if "RunSaveSystem.DeleteStoredRun()" not in game_flow or "StartNewGame()" not in game_flow:
     print("New-run action is not connected to save reset.")
+    sys.exit(1)
+if "BuildAndroid()" not in build_command or 'MenuItem("DEAD ZONE/Build Android APK")' not in build_command:
+    print("Local Android APK build command is missing.")
+    sys.exit(1)
+if "AddComponent<Rigidbody>()" not in resource_pickup or "body.isKinematic = true" not in resource_pickup:
+    print("Supply pickup trigger physics setup is missing.")
+    sys.exit(1)
+if "AddComponent<Rigidbody>()" not in mission or "body.isKinematic = true" not in mission:
+    print("Extraction trigger physics setup is missing.")
     sys.exit(1)
 
 print(f"Repository source check: OK ({len(REQUIRED_FILES)} required files)")
