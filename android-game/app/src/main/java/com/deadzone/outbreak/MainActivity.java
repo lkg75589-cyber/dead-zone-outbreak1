@@ -51,8 +51,7 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onPause() {
-        if (game != null) game.evaluateJavascript(
-            "window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))", null);
+        if (game != null) game.evaluateJavascript("window.gamePause && window.gamePause()", null);
         super.onPause();
     }
 
