@@ -80,7 +80,7 @@ mission = (ROOT / "UnityProject/Assets/Scripts/World/MissionController.cs").read
 game_flow = (ROOT / "UnityProject/Assets/Scripts/Core/GameFlowManager.cs").read_text(encoding="utf-8")
 save_system = (ROOT / "UnityProject/Assets/Scripts/Core/RunSaveSystem.cs").read_text(encoding="utf-8")
 
-if "Save()" not in save_system or "Application.persistentDataPath" not in save_system:
+if "Save()" not in save_system or "Application.persistentDataPath" not in save_system or "DeleteStoredRun()" not in save_system:
     print("Local run persistence markers are missing.")
     sys.exit(1)
 if "HealthChanged" not in health or "playerHealth.HealthChanged += UpdateHealth" not in health_ui:
@@ -91,6 +91,9 @@ if "SetTarget(" not in chaser or "chaser.SetTarget(playerTarget)" not in spawner
     sys.exit(1)
 if "gameFlow.CompleteMission()" not in mission or "CompleteMission()" not in game_flow:
     print("Mission completion is not connected to the game flow manager.")
+    sys.exit(1)
+if "RunSaveSystem.DeleteStoredRun()" not in game_flow or "StartNewGame()" not in game_flow:
+    print("New-run action is not connected to save reset.")
     sys.exit(1)
 
 print(f"Repository source check: OK ({len(REQUIRED_FILES)} required files)")
