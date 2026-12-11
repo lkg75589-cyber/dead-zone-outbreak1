@@ -3,13 +3,14 @@ using UnityEngine.SceneManagement;
 
 public sealed class GameFlowManager : MonoBehaviour
 {
-    public enum GameState { MainMenu, Playing, Paused, Settings, GameOver }
+    public enum GameState { MainMenu, Playing, Paused, Settings, GameOver, Victory }
 
     [Header("Panels")]
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject settingsPanel;
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private GameObject gameOverPanel;
+    [SerializeField] private GameObject victoryPanel;
     [SerializeField] private GameObject hudRoot;
 
     [Header("Scenes")]
@@ -73,6 +74,12 @@ public sealed class GameFlowManager : MonoBehaviour
         SetState(GameState.GameOver);
     }
 
+    public void CompleteMission()
+    {
+        Time.timeScale = 1f;
+        SetState(GameState.Victory);
+    }
+
     public void RestartLevel()
     {
         Time.timeScale = 1f;
@@ -92,6 +99,7 @@ public sealed class GameFlowManager : MonoBehaviour
         SetPanel(settingsPanel, next == GameState.Settings);
         SetPanel(pausePanel, next == GameState.Paused);
         SetPanel(gameOverPanel, next == GameState.GameOver);
+        SetPanel(victoryPanel, next == GameState.Victory);
         SetPanel(hudRoot, next == GameState.Playing || next == GameState.Paused);
     }
 
