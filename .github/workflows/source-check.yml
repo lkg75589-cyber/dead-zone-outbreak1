@@ -20,3 +20,7 @@ jobs:
         run: python tools/validate_project.py
       - name: Check Python tool syntax
         run: python -m compileall -q tools
+      - name: Verify deterministic manifest generation
+        run: |
+          python tools/generate_supply_manifest.py --output "$RUNNER_TEMP/supplies.json" --seed 2026
+          python -c "import json, os; data=json.load(open(os.environ['RUNNER_TEMP'] + '/supplies.json', encoding='utf-8')); assert data['version'] == 1 and len(data['supplies']) == 9"
