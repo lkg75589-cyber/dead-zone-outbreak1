@@ -6,7 +6,7 @@ Create two scenes and add them to Build Settings in this order:
 1. MainMenu
 2. Outbreak
 
-Add one GameFlowManager to each scene. Assign the gameplay scene name as Outbreak.
+Add one GameFlowManager to each scene. Set Main Menu Scene to MainMenu and Gameplay Scene to Outbreak in the Inspector.
 
 ## MainMenu scene
 
@@ -38,16 +38,14 @@ Assign these panels to GameFlowManager. Connect buttons:
 - Settings -> ShowSettings
 - Back -> BackFromSettings
 - Restart -> RestartLevel
-- Main Menu -> ShowMainMenu
-
-If Main Menu should load the MainMenu scene rather than only show its panel, use a dedicated scene-loading button/script or extend the flow manager before shipping.
+- Main Menu -> ReturnToMainMenu
 
 ## Current implementation limits
 
 - Settings persist locally using PlayerPrefs.
 - Audio slider controls AudioListener.volume.
 - Quality dropdown uses Unity's configured quality levels.
-- Sensitivity is exposed by SettingsController.LookSensitivity; connect it to PlayerMotor.touchLookSensitivity or a shared settings service for runtime application.
+- Sensitivity is stored and exposed by SettingsController.LookSensitivity; runtime wiring into PlayerMotor remains a follow-up task.
 - GameOverPanel is exposed through ShowGameOver, but health depletion is not automatically connected yet.
 - These scripts require actual Canvas objects and Inspector references. Uploading scripts does not create the visual scene automatically.
 - Test pause/resume, scene loading, and settings persistence in the Unity Editor before Android packaging.
