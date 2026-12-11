@@ -12,7 +12,8 @@ public sealed class GameFlowManager : MonoBehaviour
     [SerializeField] private GameObject gameOverPanel;
     [SerializeField] private GameObject hudRoot;
 
-    [Header("Scene")]
+    [Header("Scenes")]
+    [SerializeField] private string mainMenuSceneName = "MainMenu";
     [SerializeField] private string gameplaySceneName = "Outbreak";
 
     public GameState State { get; private set; } = GameState.MainMenu;
@@ -20,22 +21,18 @@ public sealed class GameFlowManager : MonoBehaviour
     private void Start()
     {
         Time.timeScale = 1f;
-        if (SceneManager.GetActiveScene().name == gameplaySceneName)
-            SetState(GameState.Playing);
-        else
-            SetState(GameState.MainMenu);
+        SetState(SceneManager.GetActiveScene().name == gameplaySceneName
+            ? GameState.Playing
+            : GameState.MainMenu);
     }
 
     public void StartGame()
     {
         Time.timeScale = 1f;
-        if (!string.IsNullOrWhiteSpace(gameplaySceneName) &&
-            SceneManager.GetActiveScene().name != gameplaySceneName)
-        {
+        if (SceneManager.GetActiveScene().name != gameplaySceneName)
             SceneManager.LoadScene(gameplaySceneName);
-            return;
-        }
-        SetState(GameState.Playing);
+        else
+            SetState(GameState.Playing);
     }
 
     public void PauseGame()
@@ -51,10 +48,13 @@ public sealed class GameFlowManager : MonoBehaviour
         SetState(GameState.Playing);
     }
 
-    public void ShowMainMenu()
+    public void ReturnToMainMenu()
     {
         Time.timeScale = 1f;
-        SetState(GameState.MainMenu);
+        if (SceneManager.GetActiveScene().name != mainMenuSceneName)
+            SceneManager.LoadScene(mainMenuSceneName);
+        else
+            SetState(GameState.MainMenu);
     }
 
     public void ShowSettings() => SetState(GameState.Settings);
