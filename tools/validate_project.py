@@ -21,6 +21,7 @@ REQUIRED_FILES = [
     "UnityProject/Assets/Scripts/Enemies/InfectedWaveDirector.cs",
     "UnityProject/Assets/Scripts/Core/GameFlowManager.cs",
     "UnityProject/Assets/Scripts/Core/SettingsController.cs",
+    "UnityProject/Assets/Scripts/Core/RunSaveSystem.cs",
     "UnityProject/Assets/Scripts/World/ResourceInventory.cs",
     "UnityProject/Assets/Scripts/World/ResourcePickup.cs",
     "UnityProject/Assets/Scripts/World/SupplyManifestLoader.cs",
@@ -77,7 +78,11 @@ chaser = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedChaser.cs").read_t
 spawner = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedWaveDirector.cs").read_text(encoding="utf-8")
 mission = (ROOT / "UnityProject/Assets/Scripts/World/MissionController.cs").read_text(encoding="utf-8")
 game_flow = (ROOT / "UnityProject/Assets/Scripts/Core/GameFlowManager.cs").read_text(encoding="utf-8")
+save_system = (ROOT / "UnityProject/Assets/Scripts/Core/RunSaveSystem.cs").read_text(encoding="utf-8")
 
+if "Save()" not in save_system or "Application.persistentDataPath" not in save_system:
+    print("Local run persistence markers are missing.")
+    sys.exit(1)
 if "HealthChanged" not in health or "playerHealth.HealthChanged += UpdateHealth" not in health_ui:
     print("Player health and HUD event wiring do not match.")
     sys.exit(1)
