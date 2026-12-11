@@ -55,6 +55,8 @@ var animals: Array[Dictionary] = []
 var pond_position := Vector3.ZERO
 var message_clock := 0.0
 var message_text := ""
+var startup_elapsed := 0.0
+var loading_notice_shown := false
 
 func _ready() -> void:
 	_build_environment()
@@ -188,9 +190,9 @@ func _build_terrain() -> void:
 	terrain.name = "IslandTerrain"
 	terrain.forced_seed = 7242026
 	terrain.follow_world_settings = false
-	terrain.view_distance = 340.0
-	terrain.ready_ring = 2
-	terrain.ready_view = 118.0
+	terrain.view_distance = 230.0
+	terrain.ready_ring = 1
+	terrain.ready_view = 76.0
 	terrain.haze_enabled = true
 	terrain.desert_enabled = false
 	terrain.canyons_enabled = false
@@ -209,6 +211,10 @@ func _on_terrain_ready() -> void:
 	game_ready = true
 	hud_root.visible = true
 	menu_panel.visible = true
+	menu_title.text = "ISLAND\nSURVIVAL"
+	menu_copy.text = "A quiet island. Find fresh water, gather supplies and make it through the day."
+	menu_action.text = "ENTER ISLAND"
+	menu_action.disabled = false
 	_update_hud()
 	_show_message("ISLAND SECURED — FIND FOOD AND WATER")
 
@@ -412,30 +418,6 @@ func _spawn_grass_field(rng: RandomNumberGenerator) -> void:
 	grass.multimesh = multimesh
 	grass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(grass)
-
-func _spawn_rock(x: float, z: float, size: float, rng: RandomNumberGenerator) -> void:
-	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
-	var rock := StaticBody3D.new()
-	rock.position = Vector3(x, y + 0.52 * size, z)
-	rock.scale = Vector3(size * rng.randf_range(1.0, 1.7), size * rng.randf_range(0.68, 1.1), size * rng.randf_range(0.9, 1.5))
-	add_child(rock)
-
-	var mesh := MeshInstance3D.new()
-	var sphere := SphereMesh.new()
-	sphere.radius = 1.0
-	sphere.height = 2.0
-	sphere.radial_segments = 9
-	sphere.rings = 5
-	mesh.mesh = sphere
-	mesh.material_override = _material(Color(0.34 + rng.randf() * 0.12, 0.38 + rng.randf() * 0.12, 0.37 + rng.randf() * 0.10), 0.94)
-	mesh.rotation = Vector3(rng.randf_range(-0.2, 0.2), rng.randf_range(0, TAU), rng.randf_range(-0.15, 0.15))
-	rock.add_child(mesh)
-
-	var shape := SphereShape3D.new()
-	shape.radius = 0.95
-	var collision := CollisionShape3D.new()
-	collision.shape = shape
-	rock.add_child(collision)
 
 func _spawn_shrub(x: float, z: float, rng: RandomNumberGenerator) -> void:
 	var y: float = terrain.terrain_height_at(Vector3(x, 0.0, z))
@@ -698,10 +680,23 @@ func _build_hud() -> void:
 	controls.add_theme_font_size_override("font_size", 9)
 	controls.add_theme_color_override("font_color", Color(0.59, 0.69, 0.63))
 	menu_box.add_child(controls)
-	menu_panel.visible = false
-	hud_root.visible = false
+	menu_title.text = "PREPARING\nTHE ISLAND"
+	menu_copy.text = "Building the terrain and loading the island. The first launch can take a little longer."
+	menu_action.text = "LOADING WORLD..."
+	menu_action.disabled = true
+	menu_panel.visible = true
+	hud_root.visible = true
 	_layout_hud()
 	get_viewport().size_changed.connect(_layout_hud)
+
+func _process(delta: float) -> void:
+	if game_ready or loading_notice_shown:
+		return
+	startup_elapsed += delta
+	if startup_elapsed >= 8.0:
+		loading_notice_shown = true
+		if menu_copy:
+			menu_copy.text = "The island is taking longer to prepare on this phone. Keep the game open while terrain finishes loading."
 
 func _make_stat_row(parent: VBoxContainer, title: String, color: Color) -> void:
 	var row := HBoxContainer.new()
