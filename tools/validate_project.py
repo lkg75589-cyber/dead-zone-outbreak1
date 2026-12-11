@@ -10,6 +10,9 @@ REQUIRED_FILES = [
     "README.md",
     "docs/ARCHITECTURE.md",
     "docs/GAME_DESIGN.md",
+    "UnityProject/ProjectSettings/ProjectVersion.txt",
+    "UnityProject/Packages/manifest.json",
+    "UnityProject/Assets/Editor/PrototypeSceneBuilder.cs",
     "UnityProject/Assets/Scripts/Player/PlayerMotor.cs",
     "UnityProject/Assets/Scripts/Player/PlayerHealth.cs",
     "UnityProject/Assets/Scripts/Player/MobileTouchSurface.cs",
@@ -55,6 +58,31 @@ for index, entry in enumerate(manifest["supplies"]):
         print(f"Missing position axis at entry {index}.")
         sys.exit(1)
 
+version_text = (ROOT / "UnityProject/ProjectSettings/ProjectVersion.txt").read_text(encoding="utf-8")
+if "6000.6.12f1" not in version_text:
+    print("Unity Editor version pin does not match the documented version.")
+    sys.exit(1)
+
+package_manifest = json.loads(
+    (ROOT / "UnityProject/Packages/manifest.json").read_text(encoding="utf-8")
+)
+if package_manifest.get("dependencies", {}).get("com.unity.ugui") != "2.0.0":
+    print("Unity UI package dependency is missing or has an unexpected version.")
+    sys.exit(1)
+
+chaser = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedChaser.cs").read_text(encoding="utf-8")
+spawner = (ROOT / "UnityProject/Assets/Scripts/Enemies/InfectedWaveDirector.cs").read_text(encoding="utf-8")
+mission = (ROOT / "UnityProject/Assets/Scripts/World/MissionController.cs").read_text(encoding="utf-8")
+game_flow = (ROOT / "UnityProject/Assets/Scripts/Core/GameFlowManager.cs").read_text(encoding="utf-8")
+
+if "SetTarget(" not in chaser or "chaser.SetTarget(playerTarget)" not in spawner:
+    print("Infected spawner and chase target interface do not match.")
+    sys.exit(1)
+if "gameFlow.CompleteMission()" not in mission or "CompleteMission()" not in game_flow:
+    print("Mission completion is not connected to the game flow manager.")
+    sys.exit(1)
+
 print(f"Repository source check: OK ({len(REQUIRED_FILES)} required files)")
 print(f"Supply manifest check: OK ({len(manifest['supplies'])} placements)")
+print("Unity integration markers: OK")
 print("Note: these checks do not compile C# or build an Android APK.")
