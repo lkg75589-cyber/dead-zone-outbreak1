@@ -100,9 +100,10 @@ public static class PrototypeSceneBuilder
         CreateText("Title", menu.transform, "DEAD ZONE", 48, new Vector2(0f, -70f), new Vector2(700f, 90f), TextAnchor.MiddleCenter);
         CreateText("Subtitle", menu.transform, "OUTBREAK  |  SURVIVE THE DISTRICT", 18, new Vector2(0f, -145f), new Vector2(700f, 45f), TextAnchor.MiddleCenter);
 
-        BuildButton(menu.transform, "StartButton", "START", new Vector2(0f, -250f), new Vector2(330f, 62f), flow.StartGame);
-        BuildButton(menu.transform, "SettingsButton", "SETTINGS", new Vector2(0f, -330f), new Vector2(330f, 62f), flow.ShowSettings);
-        BuildButton(menu.transform, "ExitButton", "EXIT", new Vector2(0f, -410f), new Vector2(330f, 62f), flow.QuitGame);
+        BuildButton(menu.transform, "ContinueButton", "CONTINUE", new Vector2(0f, -225f), new Vector2(330f, 58f), flow.StartGame);
+        BuildButton(menu.transform, "NewRunButton", "NEW RUN", new Vector2(0f, -300f), new Vector2(330f, 58f), flow.StartNewGame);
+        BuildButton(menu.transform, "SettingsButton", "SETTINGS", new Vector2(0f, -375f), new Vector2(330f, 58f), flow.ShowSettings);
+        BuildButton(menu.transform, "ExitButton", "EXIT", new Vector2(0f, -450f), new Vector2(330f, 58f), flow.QuitGame);
 
         CreateText("SettingsTitle", settings.transform, "SETTINGS", 34, new Vector2(0f, -55f), new Vector2(600f, 65f), TextAnchor.MiddleCenter);
         Slider volume = BuildSlider(settings.transform, "MasterVolume", "MASTER VOLUME", new Vector2(0f, -175f), 0f, 1f, 0.8f);
