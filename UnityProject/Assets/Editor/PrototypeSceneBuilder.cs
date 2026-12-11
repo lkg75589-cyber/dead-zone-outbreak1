@@ -61,7 +61,7 @@ public static class PrototypeSceneBuilder
 
         Renderer renderer = infected.GetComponent<Renderer>();
         renderer.sharedMaterial = new Material(Shader.Find("Standard"));
-        renderer.sharedMaterial.color = new Color(0.28f, 0.38f, 0.30f);
+        renderer.material.color = new Color(0.28f, 0.38f, 0.30f);
 
         NavMeshAgent agent = infected.AddComponent<NavMeshAgent>();
         agent.speed = 2.2f;
@@ -217,7 +217,7 @@ public static class PrototypeSceneBuilder
         extraction.transform.position = new Vector3(0f, 0.2f, 17f);
         extraction.transform.localScale = new Vector3(3f, 0.2f, 3f);
         extraction.GetComponent<Collider>().isTrigger = true;
-        extraction.GetComponent<Renderer>().sharedMaterial.color = new Color(0.2f, 0.65f, 0.48f);
+        extraction.GetComponent<Renderer>().material.color = new Color(0.2f, 0.65f, 0.48f);
         MissionController mission = extraction.AddComponent<MissionController>();
         SetObject(mission, "inventory", player.GetComponent<ResourceInventory>());
         SetObject(mission, "gameFlow", flow);
@@ -284,7 +284,7 @@ public static class PrototypeSceneBuilder
         solid.name = name;
         solid.transform.position = position;
         solid.transform.localScale = scale;
-        solid.GetComponent<Renderer>().sharedMaterial.color = color;
+        solid.GetComponent<Renderer>().material.color = color;
         solid.isStatic = true;
         return solid;
     }
