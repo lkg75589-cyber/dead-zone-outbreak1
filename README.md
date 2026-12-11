@@ -16,7 +16,8 @@ The project deliberately does not force every language into the same game proces
 
 - First-person movement with keyboard/mouse fallback.
 - Android touch movement and look input components.
-- Player health and automatic defeat flow.
+- Player health, an on-screen health readout, and automatic defeat flow.
+- Local run save and restore for player position, health, and collected supplies.
 - Basic infected pursuit and timed spawning.
 - Health pickups and inventory for scrap, food, and medicine.
 - A supply-collection objective and extraction trigger.
