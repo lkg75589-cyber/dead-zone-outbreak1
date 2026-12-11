@@ -153,8 +153,12 @@ public static class PrototypeSceneBuilder
 
         PlayerMotor motor = player.AddComponent<PlayerMotor>();
         SetObject(motor, "cameraPivot", cameraObject.transform);
-        player.AddComponent<PlayerHealth>();
-        player.AddComponent<ResourceInventory>();
+        PlayerHealth playerHealth = player.AddComponent<PlayerHealth>();
+        ResourceInventory playerInventory = player.AddComponent<ResourceInventory>();
+        RunSaveSystem saveSystem = player.AddComponent<RunSaveSystem>();
+        SetObject(saveSystem, "playerRoot", player.transform);
+        SetObject(saveSystem, "playerHealth", playerHealth);
+        SetObject(saveSystem, "inventory", playerInventory);
 
         GameObject flowObject = new GameObject("GameFlow");
         GameFlowManager flow = flowObject.AddComponent<GameFlowManager>();
