@@ -5,8 +5,8 @@ An Android-first, first-person 3D survival game prototype.
 ## Runtime direction
 
 - Unity + C#: primary game runtime.
-- C/C++: optional native modules only when profiling proves a performance benefit.
-- Python: offline content tools, validation, and build helpers.
+- Python: deterministic supply-placement generation and repository validation.
+- C/C++: optional native modules only when profiling proves a real performance benefit.
 - HTML/CSS/JavaScript: optional companion tools, not required by the Android game.
 - GDScript: separate Godot experiment only; not mixed into the Unity runtime.
 
@@ -16,19 +16,22 @@ The project deliberately does not force every language into the same game proces
 
 - First-person movement with keyboard/mouse fallback.
 - Android touch movement and look input components.
-- Player health and defeat flow.
-- Basic infected pursuit and contact damage.
-- Health pickups and a resource inventory for scrap, food, and medicine.
+- Player health and automatic defeat flow.
+- Basic infected pursuit and timed spawning.
+- Health pickups and inventory for scrap, food, and medicine.
 - A supply-collection objective and extraction trigger.
 - Main menu, pause, settings, restart, game-over, and victory state controllers.
-- Python repository structure validation.
+- Python generator that writes JSON supply placements.
+- C# StreamingAssets loader that reads the generated supply manifest.
+- Unity Editor tool that generates the MainMenu and Outbreak prototype scenes, UI panels, test arena, player, infected prefab, supply loader, and spawn points.
+- GitHub Actions source checks for the Python tools and manifest.
 
 ## First playable slice
 
-Explore one compact abandoned district, collect at least three scrap units and one medicine supply, then reach the extraction zone while avoiding infected.
+Explore a compact abandoned district, gather at least three scrap units and one medicine supply, then reach extraction while avoiding infected.
 
-## Progress and limits
+## Build and verification status
 
-This repository contains source code and setup documentation. Unity scenes, prefabs, art/audio assets, and an installable APK are not yet generated or tested. Some systems still require Unity Inspector wiring as described in the setup guides.
+The repository contains source code, content data, setup guides, and an Editor scene-generation tool. The Editor tool has not yet been run in Unity in this environment, and the generated scenes have not been compiled or played. The static GitHub Actions checks validate repository files and Python content tooling only; they do not compile C# or build an APK.
 
-No APK is described as ready until a real build has completed and has been tested on an Android device.
+No APK is described as ready until a real Unity Android build completes and is tested on a device.
