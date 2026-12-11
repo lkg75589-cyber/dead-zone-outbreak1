@@ -10,6 +10,7 @@ public sealed class PlayerMotor : MonoBehaviour
     [SerializeField] private float gravity = -20f;
     [SerializeField] private float maxLookAngle = 80f;
 
+    private const string SensitivityKey = "settings.lookSensitivity";
     private CharacterController controller;
     private float verticalVelocity;
     private float pitch;
@@ -17,6 +18,8 @@ public sealed class PlayerMotor : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
+        touchLookSensitivity = PlayerPrefs.GetFloat(SensitivityKey, touchLookSensitivity);
+
         if (cameraPivot == null && Camera.main != null)
             cameraPivot = Camera.main.transform;
     }
@@ -30,6 +33,11 @@ public sealed class PlayerMotor : MonoBehaviour
     private void LateUpdate()
     {
         MobileInputState.ResetFrameLook();
+    }
+
+    public void SetTouchLookSensitivity(float value)
+    {
+        touchLookSensitivity = Mathf.Clamp(value, 0.2f, 3f);
     }
 
     private void Move()
