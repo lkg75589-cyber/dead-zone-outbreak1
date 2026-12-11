@@ -3,7 +3,7 @@ extends Node3D
 const TerrainScript = preload("res://addons/lite_terrain/chunk_terrain.gd")
 const BiomesScript = preload("res://addons/lite_terrain/terrain_biomes.gd")
 
-var terrain: Node3D
+var terrain
 var player: CharacterBody3D
 var camera: Camera3D
 var hud_layer: CanvasLayer
@@ -663,7 +663,6 @@ func _layout_hud() -> void:
 		sprint_button.position = Vector2(size.x - 167.0, size.y - 116.0)
 	if use_button:
 		use_button.position = Vector2(size.x - 104.0, size.y - 193.0)
-	var jump_button := hud_root.find_child("*", true, false)
 	for child in hud_root.get_children():
 		if child is Button and child.text == "JUMP":
 			child.position = Vector2(size.x - 88.0, size.y - 116.0)
