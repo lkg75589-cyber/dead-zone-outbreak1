@@ -13,6 +13,19 @@ public sealed class ResourcePickup : MonoBehaviour
         amount = Mathf.Max(1, quantity);
     }
 
+    private void Awake()
+    {
+        Collider trigger = GetComponent<Collider>();
+        trigger.isTrigger = true;
+
+        if (GetComponent<Rigidbody>() == null)
+        {
+            Rigidbody body = gameObject.AddComponent<Rigidbody>();
+            body.isKinematic = true;
+            body.useGravity = false;
+        }
+    }
+
     private void Reset()
     {
         GetComponent<Collider>().isTrigger = true;
