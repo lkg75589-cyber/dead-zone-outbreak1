@@ -36,6 +36,12 @@ public sealed class GameFlowManager : MonoBehaviour
             SetState(GameState.Playing);
     }
 
+    public void StartNewGame()
+    {
+        RunSaveSystem.DeleteStoredRun();
+        StartGame();
+    }
+
     public void PauseGame()
     {
         if (State != GameState.Playing) return;
