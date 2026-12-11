@@ -39,10 +39,13 @@ public static class PrototypeSceneBuilder
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        EditorUtility.DisplayDialog(
-            "DEAD ZONE: OUTBREAK",
-            "Prototype scenes and infected prefab have been generated. Open the Outbreak scene and press Play to test in the Editor.",
-            "OK");
+        if (!Application.isBatchMode)
+        {
+            EditorUtility.DisplayDialog(
+                "DEAD ZONE: OUTBREAK",
+                "Prototype scenes and infected prefab have been generated. Open the Outbreak scene and press Play to test in the Editor.",
+                "OK");
+        }
     }
 
     private static void EnsureFolder(string parent, string child)
