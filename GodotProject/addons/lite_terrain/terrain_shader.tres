@@ -5,10 +5,10 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_w48e6")
-shader_parameter/detail_world_size = 9.0
+shader_parameter/detail_world_size = 5.0
 shader_parameter/ripple_strength = 0.55
 shader_parameter/grass_detail = 1.0
-shader_parameter/patch_strength = 0.1
+shader_parameter/patch_strength = 0.14
 shader_parameter/stroke_dark = Color(0.62, 0.8, 0.84, 1)
 shader_parameter/stroke_light = Color(1.3, 1.2, 0.74, 1)
 shader_parameter/sand_dark = Color(0.93, 0.88, 0.84, 1)
@@ -37,7 +37,7 @@ shader_parameter/color_salt = Color(0.9, 0.84, 0.74, 1)
 shader_parameter/crack_strength = 0.65
 shader_parameter/grass_density = 1.0
 shader_parameter/grass_height = 0.3
-shader_parameter/grass_shade = 0.62
+shader_parameter/grass_shade = 0.74
 shader_parameter/grass_fade = Vector2(72, 96)
 shader_parameter/trample_center = Vector2(0, 0)
 shader_parameter/trample_size = 130.0
