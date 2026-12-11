@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "supplies": [
+    { "id": "scrap-001", "type": "Scrap", "amount": 1, "position": { "x": -10.0, "y": 0.45, "z": -6.0 } },
+    { "id": "scrap-002", "type": "Scrap", "amount": 1, "position": { "x": 8.0, "y": 0.45, "z": -12.0 } },
+    { "id": "scrap-003", "type": "Scrap", "amount": 1, "position": { "x": 13.0, "y": 0.45, "z": 5.0 } },
+    { "id": "scrap-004", "type": "Scrap", "amount": 1, "position": { "x": -14.0, "y": 0.45, "z": 11.0 } },
+    { "id": "scrap-005", "type": "Scrap", "amount": 1, "position": { "x": 3.0, "y": 0.45, "z": 15.0 } },
+    { "id": "medicine-001", "type": "Medicine", "amount": 1, "position": { "x": -4.0, "y": 0.45, "z": 13.0 } },
+    { "id": "medicine-002", "type": "Medicine", "amount": 1, "position": { "x": 16.0, "y": 0.45, "z": -3.0 } },
+    { "id": "food-001", "type": "Food", "amount": 1, "position": { "x": -16.0, "y": 0.45, "z": -14.0 } },
+    { "id": "food-002", "type": "Food", "amount": 1, "position": { "x": 6.0, "y": 0.45, "z": 9.0 } }
+  ]
+}
