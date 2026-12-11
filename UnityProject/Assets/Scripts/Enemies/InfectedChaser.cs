@@ -37,7 +37,7 @@ public sealed class InfectedChaser : MonoBehaviour
 
     private void Update()
     {
-        if (target == null)
+        if (Time.timeScale <= 0f || target == null)
             return;
 
         Vector3 offset = target.position - transform.position;
