@@ -65,4 +65,12 @@ public sealed class ResourceInventory : MonoBehaviour
     {
         return amount >= 0 && Count(type) >= amount;
     }
+
+    public void SetTotals(int scrap, int food, int medicine)
+    {
+        Scrap = Mathf.Max(0, scrap);
+        Food = Mathf.Max(0, food);
+        Medicine = Mathf.Max(0, medicine);
+        InventoryChanged?.Invoke();
+    }
 }
