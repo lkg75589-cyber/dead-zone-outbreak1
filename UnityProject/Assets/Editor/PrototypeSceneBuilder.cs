@@ -174,6 +174,12 @@ public static class PrototypeSceneBuilder
         Text inventoryText = CreateText("InventoryText", hud.transform,
             "SCRAP 0   FOOD 0   MED 0", 18,
             new Vector2(36f, -92f), new Vector2(600f, 45f), TextAnchor.UpperLeft);
+        Text healthText = CreateText("HealthText", hud.transform,
+            "HEALTH 100 / 100", 18,
+            new Vector2(700f, -28f), new Vector2(360f, 45f), TextAnchor.UpperRight);
+        HealthReadout healthReadout = hud.AddComponent<HealthReadout>();
+        SetObject(healthReadout, "playerHealth", player.GetComponent<PlayerHealth>());
+        SetObject(healthReadout, "healthLabel", healthText);
         BuildButton(hud.transform, "PauseButton", "PAUSE",
             new Vector2(-105f, -58f), new Vector2(150f, 54f), flow.PauseGame, true);
 
