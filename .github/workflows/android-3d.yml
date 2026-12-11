@@ -67,14 +67,14 @@ jobs:
 
       - name: Export Android ARM64 debug APK
         run: |
-          mkdir -p build/android
+          mkdir -p GodotProject/build/android
           godot --headless --verbose --path GodotProject --export-debug "Android" build/android/DEAD_ZONE_OUTBREAK_3D.apk
-          test -s build/android/DEAD_ZONE_OUTBREAK_3D.apk
+          test -s GodotProject/build/android/DEAD_ZONE_OUTBREAK_3D.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: DEAD-ZONE-OUTBREAK-3D-APK
-          path: build/android/DEAD_ZONE_OUTBREAK_3D.apk
+          path: GodotProject/build/android/DEAD_ZONE_OUTBREAK_3D.apk
           if-no-files-found: error
           retention-days: 14
